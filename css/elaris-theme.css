@@ -1,0 +1,16 @@
+/**
+ * Elaris UI — Theme Entry Point
+ *
+ * This is the single CSS file that consumers include in their HTML.
+ * It imports the core variables/reset and all component stylesheets.
+ *
+ * Usage in ASP.NET Core MVC:
+ *   <link rel="stylesheet" href="~/lib/elaris/elaris-theme.css" />
+ *
+ * Adding a new component? Import its CSS file here:
+ *   @import url('components/newcomponent.css');
+ */
+
+@import url('elaris-core.css');
+@import url('components/datagrid.css');
+@import url('components/button.css');

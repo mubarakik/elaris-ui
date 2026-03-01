@@ -1,0 +1,387 @@
+/**
+ * Elaris UI — Core Styles
+ *
+ * CSS custom properties (variables) for theming the entire library.
+ * Override these on :root or on a parent container to customize theme.
+ *
+ * Why CSS custom properties?
+ *  - Runtime theming without rebuild (just override in your stylesheet)
+ *  - Works natively in all modern browsers
+ *  - ASP.NET MVC apps can inject theme overrides per-layout without JS
+ */
+
+:root {
+  /* === Brand Colors === */
+  --elaris-primary: #4361ee;
+  --elaris-primary-hover: #3a56d4;
+  --elaris-primary-light: rgba(67, 97, 238, 0.15);
+  --elaris-primary-foreground: #ffffff;
+
+  /* === Danger Colors === */
+  --elaris-danger: #ef4444;
+  --elaris-danger-hover: #dc2626;
+  --elaris-danger-light: #fef2f2;
+  --elaris-danger-foreground: #ef4444;
+  /* Default for tinted/outlined */
+  --elaris-danger-foreground-on-solid: #ffffff;
+
+  /* === Surface & Background === */
+  --elaris-bg: #ffffff;
+  --elaris-bg-alt: #f8fafc;
+  --elaris-surface: #ffffff;
+  --elaris-surface-elevated: #ffffff;
+
+  /* === Text === */
+  --elaris-text-color: #1e293b;
+  --elaris-text-secondary: #64748b;
+  --elaris-text-muted: #94a3b8;
+  --elaris-text-inverse: #ffffff;
+
+  /* === Borders & Dividers === */
+  --elaris-border: #e2e8f0;
+  --elaris-border-light: #f1f5f9;
+  --elaris-border-strong: #cbd5e1;
+
+  /* === States === */
+  --elaris-hover: rgba(0, 0, 0, 0.04);
+  --elaris-selected: rgba(67, 97, 238, 0.08);
+  --elaris-focus-ring: rgba(67, 97, 238, 0.25);
+
+  /* === Geometry === */
+  --elaris-radius: 8px;
+  --elaris-radius-sm: 4px;
+  --elaris-radius-lg: 12px;
+
+  /* === Typography === */
+  --elaris-font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --elaris-font-size: 14px;
+  --elaris-font-size-sm: 13px;
+  --elaris-line-height: 1;
+
+  /* === Spacing === */
+  --elaris-spacing-xs: 4px;
+  --elaris-spacing-sm: 8px;
+  --elaris-spacing-md: 12px;
+  --elaris-spacing-lg: 16px;
+
+  /* === Shadows === */
+  --elaris-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --elaris-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --elaris-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* === Transitions === */
+  --elaris-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* === Scrollbars === */
+  --elaris-scrollbar-thumb: #cbd5e1;
+  --elaris-scrollbar-track: #f1f5f9;
+  --elaris-color-scheme: light;
+}
+
+/* =========================================================================
+   Theme Presets (Color Overrides)
+   ========================================================================= */
+
+[class*="elaris-theme-emerald"] {
+  --elaris-primary: #10b981;
+  --elaris-primary-hover: #059669;
+  --elaris-primary-light: rgba(16, 185, 129, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(16, 185, 129, 0.08);
+  --elaris-focus-ring: rgba(16, 185, 129, 0.25);
+}
+
+[class*="elaris-theme-rose"] {
+  --elaris-primary: #f43f5e;
+  --elaris-primary-hover: #e11d48;
+  --elaris-primary-light: rgba(244, 63, 94, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(244, 63, 94, 0.08);
+  --elaris-focus-ring: rgba(244, 63, 94, 0.25);
+}
+
+[class*="elaris-theme-amber"] {
+  --elaris-primary: #f59e0b;
+  --elaris-primary-hover: #d97706;
+  --elaris-primary-light: rgba(245, 158, 11, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(245, 158, 11, 0.08);
+  --elaris-focus-ring: rgba(245, 158, 11, 0.25);
+}
+
+[class*="elaris-theme-indigo"] {
+  --elaris-primary: #6366f1;
+  --elaris-primary-hover: #4f46e5;
+  --elaris-primary-light: rgba(99, 102, 241, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(99, 102, 241, 0.08);
+  --elaris-focus-ring: rgba(99, 102, 241, 0.25);
+}
+
+[class*="elaris-theme-slate"] {
+  --elaris-primary: #475569;
+  --elaris-primary-hover: #334155;
+  --elaris-primary-light: rgba(71, 85, 105, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(71, 85, 105, 0.08);
+  --elaris-focus-ring: rgba(71, 85, 105, 0.25);
+}
+
+/* --- Expanded Presets --- */
+
+[class*="elaris-theme-midnight"] {
+  --elaris-primary: #4D3A4D;
+  --elaris-primary-hover: #3d2e3d;
+  --elaris-primary-light: rgba(77, 58, 77, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(77, 58, 77, 0.08);
+  --elaris-focus-ring: rgba(77, 58, 77, 0.25);
+}
+
+[class*="elaris-theme-aqua"] {
+  --elaris-primary: #43D9E7;
+  --elaris-primary-hover: #3bc2ce;
+  --elaris-primary-light: rgba(67, 217, 231, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(67, 217, 231, 0.08);
+  --elaris-focus-ring: rgba(67, 217, 231, 0.25);
+}
+
+[class*="elaris-theme-charcoal"] {
+  --elaris-primary: #2B2024;
+  --elaris-primary-hover: #1e1619;
+  --elaris-primary-light: rgba(43, 32, 36, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(43, 32, 36, 0.08);
+  --elaris-focus-ring: rgba(43, 32, 36, 0.25);
+}
+
+[class*="elaris-theme-gold"] {
+  --elaris-primary: #FFD716;
+  --elaris-primary-hover: #e5c114;
+  --elaris-primary-light: rgba(255, 215, 22, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(255, 215, 22, 0.08);
+  --elaris-focus-ring: rgba(255, 215, 22, 0.25);
+}
+
+[class*="elaris-theme-navy"] {
+  --elaris-primary: #3B4A6B;
+  --elaris-primary-hover: #2f3b56;
+  --elaris-primary-light: rgba(59, 74, 107, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(59, 74, 107, 0.08);
+  --elaris-focus-ring: rgba(59, 74, 107, 0.25);
+}
+
+[class*="elaris-theme-lavender"] {
+  --elaris-primary: #7A56D0;
+  --elaris-primary-hover: #6748b1;
+  --elaris-primary-light: rgba(122, 86, 208, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(122, 86, 208, 0.08);
+  --elaris-focus-ring: rgba(122, 86, 208, 0.25);
+}
+
+[class*="elaris-theme-sky"] {
+  --elaris-primary: #DAEAF7;
+  --elaris-primary-hover: #c4d9e9;
+  --elaris-primary-light: rgba(218, 234, 247, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(218, 234, 247, 0.08);
+  --elaris-focus-ring: rgba(218, 234, 247, 0.25);
+}
+
+[class*="elaris-theme-peach"] {
+  --elaris-primary: #FFF5F4;
+  --elaris-primary-hover: #efe6e5;
+  --elaris-primary-light: rgba(255, 245, 244, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(255, 245, 244, 0.08);
+  --elaris-focus-ring: rgba(255, 245, 244, 0.25);
+}
+
+[class*="elaris-theme-deep-blue"] {
+  --elaris-primary: #1A273A;
+  --elaris-primary-hover: #121b29;
+  --elaris-primary-light: rgba(26, 39, 58, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(26, 39, 58, 0.08);
+  --elaris-focus-ring: rgba(26, 39, 58, 0.25);
+}
+
+[class*="elaris-theme-lime"] {
+  --elaris-primary: #FAFFA3;
+  --elaris-primary-hover: #e1e693;
+  --elaris-primary-light: rgba(250, 255, 163, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(250, 255, 163, 0.08);
+  --elaris-focus-ring: rgba(250, 255, 163, 0.25);
+}
+
+[class*="elaris-theme-cream"] {
+  --elaris-primary: #FFEED0;
+  --elaris-primary-hover: #e5d6bc;
+  --elaris-primary-light: rgba(255, 238, 208, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(255, 238, 208, 0.08);
+  --elaris-focus-ring: rgba(255, 238, 208, 0.25);
+}
+
+[class*="elaris-theme-violet"] {
+  --elaris-primary: #9765C8;
+  --elaris-primary-hover: #8056aa;
+  --elaris-primary-light: rgba(151, 101, 200, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(151, 101, 200, 0.08);
+  --elaris-focus-ring: rgba(151, 101, 200, 0.25);
+}
+
+[class*="elaris-theme-stone"] {
+  --elaris-primary: #E2DED3;
+  --elaris-primary-hover: #cbc8be;
+  --elaris-primary-light: rgba(226, 222, 211, 0.15);
+  --elaris-primary-foreground: #1e293b;
+  --elaris-selected: rgba(226, 222, 211, 0.08);
+  --elaris-focus-ring: rgba(226, 222, 211, 0.25);
+}
+
+[class*="elaris-theme-steel"] {
+  --elaris-primary: #4A89AC;
+  --elaris-primary-hover: #3e7391;
+  --elaris-primary-light: rgba(74, 137, 172, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(74, 137, 172, 0.08);
+  --elaris-focus-ring: rgba(74, 137, 172, 0.25);
+}
+
+[class*="elaris-theme-coral"] {
+  --elaris-primary: #ED743F;
+  --elaris-primary-hover: #d56839;
+  --elaris-primary-light: rgba(237, 116, 63, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(237, 116, 63, 0.08);
+  --elaris-focus-ring: rgba(237, 116, 63, 0.25);
+}
+
+[class*="elaris-theme-gray"] {
+  --elaris-primary: #3F3F3F;
+  --elaris-primary-hover: #333333;
+  --elaris-primary-light: rgba(63, 63, 63, 0.15);
+  --elaris-primary-foreground: #ffffff;
+  --elaris-selected: rgba(63, 63, 63, 0.08);
+  --elaris-focus-ring: rgba(63, 63, 63, 0.25);
+}
+
+/* =========================================================================
+   Dark Mode Overrides
+   Activated via .elaris-theme-dark on any parent (including html/body)
+   ========================================================================= */
+
+[class*="elaris-theme-dark"] {
+  /* === Surface & Background === */
+  --elaris-bg: #0f172a;
+  --elaris-bg-alt: #0f172a;
+  /* Match main BG for consistency */
+  --elaris-surface: #1e293b;
+  /* Elevated surface */
+  --elaris-surface-elevated: #334155;
+  /* Higher elevation */
+
+  /* === Text === */
+  --elaris-text-color: #f1f5f9;
+  --elaris-text-secondary: #94a3b8;
+  --elaris-text-muted: #64748b;
+
+  /* === Borders & Dividers === */
+  --elaris-border: #1e293b;
+  --elaris-border-light: #1e293b;
+  --elaris-border-strong: #334155;
+
+  /* === States === */
+  --elaris-hover: rgba(255, 255, 255, 0.04);
+  --elaris-selected: rgba(255, 255, 255, 0.08);
+
+  /* === Shadows === */
+  --elaris-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+  --elaris-shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+
+  /* === Scrollbars === */
+  --elaris-scrollbar-thumb: #475569;
+  --elaris-scrollbar-track: #0f172a;
+  --elaris-color-scheme: dark;
+}
+
+/* =========================================================================
+   Scoped Reset
+   Only affects elements inside .elaris-* containers, so it won't conflict
+   with the host application's styles (important for ASP.NET MVC layouts).
+   ========================================================================= */
+
+[class^="elaris-"],
+[class*=" elaris-"] {
+  box-sizing: border-box;
+  font-family: var(--elaris-font-family);
+  font-size: var(--elaris-font-size);
+  line-height: var(--elaris-line-height);
+  color: var(--elaris-text-color);
+  color-scheme: var(--elaris-color-scheme);
+}
+
+/* Adaptive Scrollbars (Hidden until Hover) */
+[class^="elaris-"],
+[class*=" elaris-"],
+.elaris-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+}
+
+[class^="elaris-"]:hover,
+[class*=" elaris-"]:hover,
+.elaris-scrollable:hover {
+  scrollbar-color: var(--elaris-scrollbar-thumb) var(--elaris-scrollbar-track);
+}
+
+/* WebKit Scrollbar Styling */
+[class^="elaris-"]::-webkit-scrollbar,
+[class*=" elaris-"]::-webkit-scrollbar,
+.elaris-scrollable::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[class^="elaris-"]::-webkit-scrollbar-track,
+[class*=" elaris-"]::-webkit-scrollbar-track,
+.elaris-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+[class^="elaris-"]:hover::-webkit-scrollbar-track,
+[class*=" elaris-"]:hover::-webkit-scrollbar-track,
+.elaris-scrollable:hover::-webkit-scrollbar-track {
+  background: var(--elaris-scrollbar-track);
+}
+
+[class^="elaris-"]::-webkit-scrollbar-thumb,
+[class*=" elaris-"]::-webkit-scrollbar-thumb,
+.elaris-scrollable::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[class^="elaris-"]:hover::-webkit-scrollbar-thumb,
+[class*=" elaris-"]:hover::-webkit-scrollbar-thumb,
+.elaris-scrollable:hover::-webkit-scrollbar-thumb {
+  background: var(--elaris-scrollbar-thumb);
+  border-color: var(--elaris-scrollbar-track);
+}
+
+[class^="elaris-"]::-webkit-scrollbar-thumb:hover,
+[class*=" elaris-"]::-webkit-scrollbar-thumb:hover,
+.elaris-scrollable::-webkit-scrollbar-thumb:hover {
+  background: var(--elaris-primary);
+}

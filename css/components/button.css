@@ -1,0 +1,202 @@
+/**
+ * Elaris UI — Button Styles
+ */
+
+.elaris-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: var(--elaris-radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all var(--elaris-transition);
+    border: 1px solid transparent;
+    user-select: none;
+    line-height: var(--elaris-line-height, 1.5);
+    white-space: nowrap;
+}
+
+.elaris-btn i,
+.elaris-btn__text {
+    color: inherit;
+    font-size: inherit;
+}
+
+.elaris-btn i {
+    font-size: 1.1em;
+}
+
+/* --- Sizes --- */
+.elaris-btn--small {
+    padding: 4px 12px;
+    font-size: 13px;
+    gap: 6px;
+}
+
+.elaris-btn--large {
+    padding: 10px 20px;
+    font-size: 16px;
+    gap: 10px;
+}
+
+/* --- Icon Only (Square) --- */
+.elaris-btn--icon-only {
+    padding: 8px;
+    aspect-ratio: 1 / 1;
+}
+
+.elaris-btn--icon-only.elaris-btn--small {
+    padding: 4px;
+}
+
+.elaris-btn--icon-only.elaris-btn--large {
+    padding: 10px;
+}
+
+/* --- Primary --- */
+.elaris-btn--primary.elaris-btn--contained {
+    background-color: var(--elaris-primary, #4361ee);
+    color: var(--elaris-primary-foreground, #ffffff);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.elaris-btn--primary.elaris-btn--contained:hover {
+    background-color: var(--elaris-primary-hover);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+.elaris-btn--primary.elaris-btn--outlined {
+    background-color: transparent;
+    color: var(--elaris-primary, #4361ee);
+    border-color: var(--elaris-primary, #4361ee);
+}
+
+.elaris-btn--primary.elaris-btn--outlined:hover {
+    background-color: var(--elaris-primary-light);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+.elaris-btn--primary.elaris-btn--text {
+    background-color: transparent;
+    color: var(--elaris-primary, #4361ee);
+    border-color: transparent;
+}
+
+.elaris-btn--primary.elaris-btn--text:hover {
+    background-color: var(--elaris-primary-light);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+/* --- Secondary --- */
+.elaris-btn--secondary.elaris-btn--contained {
+    background-color: var(--elaris-bg-alt);
+    color: var(--elaris-text-secondary);
+    border-color: var(--elaris-border);
+}
+
+.elaris-btn--secondary.elaris-btn--contained:hover {
+    background-color: var(--elaris-hover);
+    color: var(--elaris-text-color);
+    border-color: var(--elaris-border-strong);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+.elaris-btn--secondary.elaris-btn--outlined {
+    background-color: transparent;
+    border-color: var(--elaris-border-strong);
+    color: var(--elaris-text-secondary);
+}
+
+.elaris-btn--secondary.elaris-btn--outlined:hover {
+    background-color: var(--elaris-hover);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+.elaris-btn--secondary.elaris-btn--text {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--elaris-text-secondary);
+}
+
+.elaris-btn--secondary.elaris-btn--text:hover {
+    background-color: var(--elaris-hover);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+
+/* --- Danger --- */
+.elaris-btn--danger.elaris-btn--contained {
+    background-color: var(--elaris-danger-light);
+    color: var(--elaris-danger);
+    border-color: var(--elaris-danger);
+}
+
+.elaris-btn--danger.elaris-btn--contained:hover {
+    background-color: #fee2e2;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.elaris-btn--danger.elaris-btn--outlined {
+    background-color: transparent;
+    color: var(--elaris-danger, #ef4444);
+    border-color: var(--elaris-danger, #ef4444);
+}
+
+.elaris-btn--danger.elaris-btn--outlined:hover {
+    background-color: var(--elaris-primary-light, rgba(239, 68, 68, 0.1));
+}
+
+.elaris-btn--danger.elaris-btn--text {
+    background-color: transparent;
+    color: #ef4444;
+    border-color: transparent;
+}
+
+.elaris-btn--danger.elaris-btn--text:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* --- Legacy / Global types (keep for compatibility) --- */
+.elaris-btn--outline {
+    background-color: transparent;
+    color: var(--elaris-primary, #4361ee);
+    border-color: var(--elaris-primary, #4361ee);
+}
+
+.elaris-btn--outline:hover {
+    background-color: var(--elaris-primary-light, rgba(67, 97, 238, 0.08));
+}
+
+.elaris-btn--ghost {
+    background-color: transparent;
+    color: var(--elaris-text-secondary);
+}
+
+.elaris-btn--ghost:hover {
+    background-color: var(--elaris-hover);
+    color: var(--elaris-text-color);
+}
+
+.elaris-btn--text-primary {
+    background-color: transparent;
+    color: var(--elaris-primary);
+}
+
+.elaris-btn--text-primary:hover {
+    background-color: var(--elaris-primary-light);
+    box-shadow: 0 0 0 4px var(--elaris-focus-ring);
+}
+
+/* --- Disabled State --- */
+.elaris-btn--disabled,
+.elaris-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none !important;
+    transform: none !important;
+}

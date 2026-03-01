@@ -1,0 +1,358 @@
+/**
+ * Elaris UI — Input Components Styles
+ * 
+ * Includes TextBox, CheckBox, Switch, and SelectBox.
+ */
+
+/* === Base Input Wrapper === */
+.elaris-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.elaris-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--elaris-text-color);
+    margin-left: 2px;
+}
+
+/* === TextBox / SelectBox Main Styles === */
+.elaris-textbox,
+.elaris-selectbox {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.elaris-textbox__input,
+.elaris-selectbox__display {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    background-color: var(--elaris-bg);
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--elaris-text-color);
+    transition: all var(--elaris-transition);
+    outline: none;
+}
+
+.elaris-textbox__input:hover,
+.elaris-selectbox__display:hover {
+    border-color: var(--elaris-primary);
+}
+
+.elaris-textbox__input:focus,
+.elaris-selectbox--open .elaris-selectbox__display {
+    border-color: var(--elaris-primary);
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+/* Icons */
+.elaris-textbox--icon-leading .elaris-textbox__input {
+    padding-left: 36px;
+}
+
+.elaris-textbox--small.elaris-textbox--icon-leading .elaris-textbox__input {
+    padding-left: 32px;
+}
+
+.elaris-textbox--icon-trailing .elaris-textbox__input {
+    padding-right: 36px;
+}
+
+.elaris-textbox--small.elaris-textbox--icon-trailing .elaris-textbox__input {
+    padding-right: 32px;
+}
+
+.elaris-textbox__icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--elaris-text-secondary);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.elaris-textbox__icon--leading {
+    left: 12px;
+}
+
+.elaris-textbox--small .elaris-textbox__icon--leading {
+    left: 10px;
+}
+
+.elaris-textbox__icon--trailing {
+    right: 12px;
+}
+
+.elaris-textbox--small .elaris-textbox__icon--trailing {
+    right: 10px;
+}
+
+/* Small Variant */
+.elaris-textbox--small .elaris-textbox__input {
+    height: 32px;
+    font-size: 13px;
+    padding: 0 10px;
+}
+
+/* === Input Groups (with buttons) === */
+.elaris-textbox--with-buttons {
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius-sm);
+    background-color: var(--elaris-bg);
+    transition: all var(--elaris-transition);
+    overflow: hidden;
+}
+
+.elaris-textbox--with-buttons:hover {
+    border-color: var(--elaris-primary);
+}
+
+.elaris-textbox--with-buttons:focus-within {
+    border-color: var(--elaris-primary);
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+.elaris-textbox--with-buttons .elaris-textbox__input {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    height: 100%;
+}
+
+.elaris-textbox--with-buttons .elaris-textbox__btn-wrapper .elaris-btn {
+    border: none;
+    border-radius: 0;
+    height: 100%;
+    background-color: transparent;
+    color: var(--elaris-text-secondary);
+    padding: 0 12px;
+}
+
+.elaris-textbox--with-buttons .elaris-textbox__btn-wrapper .elaris-btn:hover {
+    background-color: var(--elaris-bg-alt);
+    color: var(--elaris-primary);
+}
+
+.elaris-textbox--with-buttons .elaris-textbox__btn-wrapper:not(:last-child) {
+    border-right: 1px solid var(--elaris-border);
+}
+
+.elaris-textbox--with-buttons .elaris-textbox__btn-wrapper:last-child {
+    border-left: 1px solid var(--elaris-border);
+}
+
+/* Adjust small height for groups */
+.elaris-textbox--small.elaris-textbox--with-buttons {
+    height: 32px;
+}
+
+.elaris-textbox--with-buttons:not(.elaris-textbox--small) {
+    height: 38px;
+}
+
+/* Validation States */
+.elaris-input-wrapper--error .elaris-textbox__input {
+    border-color: #ef4444;
+}
+
+.elaris-input-wrapper--error .elaris-textbox__input:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.elaris-input-error-msg {
+    font-size: 11px;
+    color: #ef4444;
+    margin-top: 4px;
+    margin-left: 2px;
+}
+
+/* === CheckBox === */
+.elaris-checkbox-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+}
+
+.elaris-checkbox {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    appearance: none;
+    background-color: var(--elaris-bg);
+    border: 2px solid var(--elaris-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.elaris-checkbox:hover {
+    border-color: var(--elaris-primary);
+}
+
+.elaris-checkbox:checked {
+    background-color: var(--elaris-primary);
+    border-color: var(--elaris-primary);
+}
+
+.elaris-checkbox:checked::after {
+    content: '\eb7b';
+    /* Remix Icon Check */
+    font-family: 'remixicon';
+    color: var(--elaris-text-inverse);
+    font-size: 10px;
+}
+
+.elaris-checkbox:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+/* === Switch (Toggle) === */
+.elaris-switch-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+}
+
+.elaris-switch {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    appearance: none;
+    background-color: var(--elaris-border-strong);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all var(--elaris-transition);
+}
+
+.elaris-switch::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--elaris-text-inverse);
+    border-radius: 50%;
+    transition: all var(--elaris-transition);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.elaris-switch:checked {
+    background-color: var(--elaris-primary);
+}
+
+.elaris-switch:checked::before {
+    left: calc(100% - 15px);
+}
+
+.elaris-switch:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+/* === SelectBox Dropdown === */
+.elaris-selectbox__display {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding-right: 36px;
+}
+
+.elaris-selectbox__arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--elaris-text-secondary);
+    pointer-events: none;
+    transition: transform 200ms ease;
+}
+
+.elaris-selectbox--open .elaris-selectbox__arrow {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.elaris-selectbox__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--elaris-surface);
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius-sm);
+    box-shadow: var(--elaris-shadow-md);
+    margin-top: 4px;
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--elaris-transition);
+}
+
+.elaris-selectbox--open .elaris-selectbox__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.elaris-selectbox__list {
+    list-style: none;
+    padding: 4px 0;
+    margin: 0;
+}
+
+.elaris-selectbox__item {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--elaris-text-color);
+    transition: background 150ms ease;
+}
+
+.elaris-selectbox__item:hover {
+    background-color: var(--elaris-hover);
+    color: var(--elaris-primary);
+}
+
+.elaris-selectbox__item--selected {
+    background-color: var(--elaris-selected);
+    color: var(--elaris-primary);
+    font-weight: 600;
+}
+
+.elaris-selectbox__search {
+    padding: 8px;
+    border-bottom: 1px solid var(--elaris-border);
+}
+
+.elaris-selectbox__search-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 13px;
+    border: 1px solid var(--elaris-border);
+    border-radius: 4px;
+    outline: none;
+    background-color: var(--elaris-bg-alt);
+}

@@ -1,0 +1,27 @@
+{
+  "name": "elaris-ui",
+  "version": "0.1.0",
+  "description": "A zero-dependency vanilla JavaScript UI component library for ASP.NET Core MVC applications.",
+  "type": "module",
+  "main": "dist/elaris-ui.js",
+  "scripts": {
+    "dev": "rollup -c --environment BUILD:development",
+    "build": "rollup -c --environment BUILD:production"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "datagrid",
+    "vanilla-js",
+    "aspnet"
+  ],
+  "author": "ElarisLabs",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "rollup": "^4.9.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  }
+}

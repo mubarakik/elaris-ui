@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elaris UI — DataGrid Test</title>
+    <link rel="stylesheet" href="css/elaris-theme.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; }
+        p  { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Elaris UI — DataGrid Test</h1>
+    <p>Click any column header to sort. Click again to toggle ascending/descending.</p>
+    <div id="testGrid"></div>
+
+    <script src="dist/elaris-ui.js"></script>
+    <script>
+        var grid = new Elaris.ui.DataGrid('#testGrid', {
+            columns: [
+                { field: 'id',         caption: 'ID',         sortable: true },
+                { field: 'name',       caption: 'Full Name',  sortable: true },
+                { field: 'department', caption: 'Department', sortable: true },
+                { field: 'salary',     caption: 'Salary',     sortable: true }
+            ],
+            dataSource: [
+                { id: 1, name: 'Alice Johnson',  department: 'Engineering', salary: 95000 },
+                { id: 2, name: 'Bob Smith',       department: 'Marketing',   salary: 72000 },
+                { id: 3, name: 'Carol Williams',  department: 'Engineering', salary: 88000 },
+                { id: 4, name: 'David Brown',     department: 'HR',          salary: 65000 },
+                { id: 5, name: 'Eva Martinez',    department: 'Finance',     salary: 91000 },
+                { id: 6, name: 'Frank Davis',     department: 'Marketing',   salary: 78000 }
+            ]
+        });
+    </script>
+</body>
+</html>

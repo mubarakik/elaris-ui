@@ -1,0 +1,1059 @@
+/**
+ * Elaris UI — DataGrid Component Styles
+ *
+ * BEM naming convention:
+ *   Block:    .elaris-grid
+ *   Element:  .elaris-grid__header, .elaris-grid__row, .elaris-grid__cell
+ *   Modifier: .elaris-grid__row--alt, .elaris-grid__cell--sortable
+ *
+ * All colors/dimensions reference CSS custom properties from elaris-core.css,
+ * so a theme override affects everything consistently.
+ */
+
+/* === Grid Wrapper === */
+.elaris-grid {
+    width: 100%;
+    overflow-x: auto;
+    /* Horizontal scroll on small screens */
+    background: var(--elaris-bg);
+    box-shadow: var(--elaris-shadow);
+    border-radius: var(--elaris-radius);
+    font-size: var(--elaris-font-size-sm);
+    color: var(--elaris-text-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.elaris-grid--borders {
+    border: 1px solid var(--elaris-border);
+}
+
+/* === Dynamic Table Container === */
+.elaris-grid__table {
+    display: grid;
+    grid-template-columns: var(--elaris-grid-columns);
+    min-width: 100%;
+    width: 100%;
+    flex: 1;
+    align-content: start;
+}
+
+/* --- Virtual Scrolling --- */
+.elaris-grid__virtual-spacer {
+    grid-column: 1 / -1;
+}
+
+.elaris-grid__virtual-rows {
+    display: contents;
+}
+
+.elaris-grid--auto-width .elaris-grid__table {
+    table-layout: auto;
+}
+
+/* === Header === */
+.elaris-grid__header {
+    background: var(--elaris-bg-alt);
+    display: contents;
+    /* Allow rows to reach the table grid */
+}
+
+.elaris-grid__row--header {
+    border-bottom: 2px solid var(--elaris-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--elaris-bg-alt);
+    transition: background-color 150ms ease;
+    /* Needed because of display: contents on parent */
+}
+
+.elaris-grid__row--header-hover {
+    background-color: var(--elaris-hover) !important;
+}
+
+/* === Header Cells === */
+.elaris-grid__cell--header {
+    padding: 8px var(--elaris-spacing-lg);
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--elaris-font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--elaris-text-secondary);
+    white-space: nowrap;
+    user-select: none;
+    position: relative;
+    border-bottom: 2px solid var(--elaris-border);
+    display: flex;
+    align-items: center;
+}
+
+.elaris-grid__header-container {
+    display: flex;
+    align-items: center;
+    gap: var(--elaris-spacing-xs);
+    width: 100%;
+}
+
+/* Sortable header interaction */
+.elaris-grid__cell--sortable {
+    cursor: pointer;
+    transition: background-color var(--elaris-transition),
+        color var(--elaris-transition);
+}
+
+.elaris-grid__cell--sortable:hover {
+    background-color: var(--elaris-hover);
+    color: var(--elaris-primary);
+}
+
+/* === Sort Icon === */
+.elaris-grid__sort-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    opacity: 0;
+    transition: all var(--elaris-transition);
+    color: var(--elaris-text-secondary);
+    font-size: 16px;
+    font-style: normal;
+    margin-left: auto;
+    /* Push icons to the right */
+}
+
+/* Show sort icons when hovering over sortable header */
+.elaris-grid__cell--sortable:hover .elaris-grid__sort-icon {
+    opacity: 0.6;
+}
+
+.elaris-grid__sort-icon:hover {
+    background: var(--elaris-border-light);
+    opacity: 1 !important;
+    color: var(--elaris-primary);
+}
+
+/* Active sort states using Remix Icon classes */
+.elaris-grid__sort-icon--active {
+    opacity: 1 !important;
+    color: var(--elaris-primary);
+}
+
+/* === Filter Icon === */
+.elaris-grid__filter-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    opacity: 0.4;
+    /* Stay visible by default */
+    transition: all var(--elaris-transition);
+    color: var(--elaris-text-secondary);
+    font-size: 16px;
+    font-style: normal;
+    margin-left: auto;
+    /* Push to right if alone */
+}
+
+/* If filter follows sort, only the sort icon needs margin-left: auto */
+.elaris-grid__sort-icon~.elaris-grid__filter-icon {
+    margin-left: 0;
+}
+
+.elaris-grid__cell--header:hover .elaris-grid__filter-icon {
+    opacity: 1;
+    /* Fully visible on hover */
+}
+
+.elaris-grid__filter-icon:hover {
+    background: var(--elaris-border-light);
+    opacity: 1 !important;
+    color: var(--elaris-primary);
+}
+
+/* Specific state for when a filter IS applied */
+.elaris-grid__cell--filtered .elaris-grid__filter-icon {
+    opacity: 1;
+    color: var(--elaris-primary);
+}
+
+/* === Filter Dropdown Popup === */
+.elaris-grid__filter-dropdown {
+    position: absolute;
+    z-index: 1000;
+    min-width: 200px;
+    background: var(--elaris-surface);
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius);
+    box-shadow: var(--elaris-shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: elaris-fade-in 0.2s ease-out;
+}
+
+.elaris-grid__filter-search {
+    padding: var(--elaris-spacing-sm);
+    border-bottom: 1px solid var(--elaris-border-light);
+}
+
+.elaris-grid__filter-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--elaris-border);
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+}
+
+.elaris-grid__filter-input:focus {
+    border-color: var(--elaris-primary);
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+.elaris-grid__filter-list {
+    max-height: 250px;
+    overflow-y: auto;
+    padding: var(--elaris-spacing-xs) 0;
+}
+
+.elaris-grid__filter-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.elaris-grid__filter-item:hover {
+    background: var(--elaris-bg-alt);
+}
+
+.elaris-grid__filter-item input {
+    margin-right: var(--elaris-spacing-sm);
+}
+
+.elaris-grid__filter-footer {
+    padding: var(--elaris-spacing-sm);
+    border-top: 1px solid var(--elaris-border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--elaris-spacing-sm);
+    background: var(--elaris-bg-alt);
+}
+
+@keyframes elaris-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.elaris-grid__sort-icon--desc::before {
+    content: '↓';
+}
+
+/* === Body Rows === */
+.elaris-grid__body {
+    display: contents;
+}
+
+.elaris-grid__row {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--elaris-border-light);
+    transition: background-color var(--elaris-transition);
+    width: 100%;
+}
+
+.elaris-grid__row:last-child {
+    border-bottom: none;
+}
+
+/* Alternating row color — only if enabled */
+.elaris-grid--alternation .elaris-grid__row--alt {
+    background-color: var(--elaris-bg-alt);
+}
+
+/* Hover state — only if enabled */
+.elaris-grid--hover .elaris-grid__body .elaris-grid__row:hover {
+    background-color: var(--elaris-hover);
+}
+
+/* Selected row style */
+.elaris-grid__row--selected {
+    background-color: var(--elaris-selected) !important;
+}
+
+/* Focused row style (subtle border/outline or different background) */
+.elaris-grid__row--focused {
+    background-color: var(--elaris-selected);
+    z-index: 5;
+    /* Ensure focus highlights stay on top of alternating colors if any */
+}
+
+/* === Body Cells === */
+.elaris-grid__cell {
+    padding: 8px var(--elaris-spacing-lg);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.elaris-grid__cell--center {
+    justify-content: center;
+    text-align: center;
+}
+
+.elaris-grid__cell--right {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.elaris-grid__cell--center .elaris-grid__header-container {
+    justify-content: center;
+}
+
+.elaris-grid__cell--right .elaris-grid__header-container {
+    justify-content: flex-end;
+}
+
+/* === Column Lines === */
+.elaris-grid--column-lines .elaris-grid__cell,
+.elaris-grid--column-lines .elaris-grid__cell--header {
+    border-right: 1px solid var(--elaris-border-light);
+}
+
+.elaris-grid--column-lines .elaris-grid__cell:last-child,
+.elaris-grid--column-lines .elaris-grid__cell--header:last-child {
+    border-right: 1px solid transparent;
+}
+
+/* === Empty State === */
+.elaris-grid__row--empty {
+    justify-content: center;
+}
+
+.elaris-grid__cell--empty {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+    padding: var(--elaris-spacing-lg) var(--elaris-spacing-lg);
+    color: var(--elaris-text-secondary);
+    font-style: italic;
+}
+
+/* === Caption Text === */
+.elaris-grid__caption,
+.elaris-grid__sort-icon,
+.elaris-grid__filter-icon {
+    color: inherit;
+}
+
+.elaris-grid__caption {
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   Column Resizing
+   ========================================================================== */
+
+/* Resize handle — thin vertical bar on the right edge of header cells */
+.elaris-grid__resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    background: transparent;
+    z-index: 1;
+    transition: background-color var(--elaris-transition);
+}
+
+/* Highlight handle on hover for discoverability */
+.elaris-grid__resize-handle:hover,
+.elaris-grid--resizing .elaris-grid__resize-handle {
+    background-color: var(--elaris-primary);
+    opacity: 0.4;
+}
+
+/* Override cursor on the entire grid during a resize drag */
+.elaris-grid--resizing,
+.elaris-grid--resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+/* Cells in a resizable grid should clip overflowing content */
+.elaris-grid__cell--header,
+.elaris-grid__cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Force single-line in resizable grids so ellipsis works with fixed widths */
+.elaris-grid--resizable .elaris-grid__cell,
+.elaris-grid--resizable .elaris-grid__cell--header {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Word Wrap — No-Wrap Mode
+   ========================================================================== */
+
+/*
+ * When wordWrap is disabled, cells don't wrap text. The grid wrapper
+ * already has overflow-x: auto, so the table simply scrolls horizontally
+ * if the content exceeds the container width.
+ */
+.elaris-grid--nowrap .elaris-grid__cell,
+.elaris-grid--nowrap .elaris-grid__cell--header {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Command Columns & Buttons
+   ========================================================================== */
+
+.elaris-grid__button-container {
+    display: flex;
+    gap: var(--elaris-spacing-xs);
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.elaris-grid__button-inner {
+    display: inline-flex;
+}
+
+/* ==========================================================================
+   Fixed Columns
+   ========================================================================== */
+
+.elaris-grid__cell--fixed {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--elaris-bg);
+}
+
+.elaris-grid__cell--fixed-left {
+    border-right: 1px solid var(--elaris-border-light);
+}
+
+.elaris-grid__cell--fixed-right {
+    border-left: 1px solid var(--elaris-border-light);
+}
+
+/* Header fixed cell needs higher z-index than body fixed cells to stay above them if needed */
+.elaris-grid__cell--header.elaris-grid__cell--fixed {
+    z-index: 11;
+    background-color: var(--elaris-bg-alt);
+}
+
+.elaris-grid--hover .elaris-grid__row:hover .elaris-grid__cell--fixed {
+    background-color: var(--elaris-primary-light);
+}
+
+/* ==========================================================================
+   Toolbar
+   ========================================================================== */
+
+.elaris-grid__toolbar {
+    display: flex;
+    align-items: stretch;
+    padding: var(--elaris-spacing-sm) 0;
+    background: var(--elaris-bg-alt);
+    align-items: center;
+    gap: var(--elaris-spacing-md);
+    padding: var(--elaris-spacing-sm) var(--elaris-spacing-md);
+    border-bottom: 1px solid var(--elaris-border);
+    min-height: 48px;
+    background: var(--elaris-bg-alt);
+}
+
+.elaris-grid__toolbar-before,
+.elaris-grid__toolbar-center,
+.elaris-grid__toolbar-after {
+    display: flex;
+    align-items: center;
+    gap: var(--elaris-spacing-sm);
+    min-width: 0;
+}
+
+.elaris-grid__toolbar-before:empty,
+.elaris-grid__toolbar-center:empty,
+.elaris-grid__toolbar-after:empty {
+    display: none;
+}
+
+.elaris-grid__toolbar-before {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+}
+
+.elaris-grid__toolbar-center {
+    flex: 0 0 auto;
+    justify-content: center;
+    max-width: 50%;
+}
+
+.elaris-grid__toolbar-after {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+.elaris-grid__toolbar-item {
+    display: flex;
+    align-items: center;
+}
+
+.elaris-grid__toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background: var(--elaris-border-light);
+    margin: 0 var(--elaris-spacing-xs);
+}
+
+.elaris-grid__toolbar-spacer {
+    flex: 1;
+}
+
+/* Selection and focus support for fixed cells */
+.elaris-grid__row--selected .elaris-grid__cell--fixed {
+    background-color: var(--elaris-selected) !important;
+}
+
+.elaris-grid__row--focused .elaris-grid__cell--fixed {
+    background-color: var(--elaris-selected);
+}
+
+/* Ensure fixed cells respect row alternation */
+.elaris-grid--alternation .elaris-grid__row--alt .elaris-grid__cell--fixed {
+    background-color: var(--elaris-bg-alt);
+}
+
+/* ==========================================================================
+   Grouping & Group Panel
+   ========================================================================== */
+
+.elaris-grid__group-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--elaris-spacing-sm);
+    padding: var(--elaris-spacing-md);
+    background: var(--elaris-bg-alt);
+    border-bottom: 1px solid var(--elaris-border-light);
+    min-height: 52px;
+    transition: background-color 150ms ease;
+    flex: 1;
+    /* Take available space */
+}
+
+/* Specific styles when inside toolbar */
+.elaris-grid__toolbar .elaris-grid__group-panel {
+    background: transparent;
+    border-bottom: none;
+    padding: 0;
+    min-height: unset;
+    flex: 1;
+    /* Allow it to grow and take available space between other items */
+    position: relative;
+    /* For indicator positioning */
+}
+
+.elaris-grid__group-panel-indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 25px;
+    background: var(--elaris-primary);
+    pointer-events: none;
+    z-index: 100;
+    border-radius: 2px;
+    opacity: 0;
+    transition: left 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease-in-out;
+}
+
+.elaris-grid__group-panel--hover {
+    background-color: var(--elaris-selected);
+    border-color: var(--elaris-primary);
+}
+
+.elaris-grid__group-panel-placeholder {
+    color: var(--elaris-text-secondary);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.elaris-grid__group-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--elaris-spacing-xs);
+    background: var(--elaris-surface-elevated);
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius-sm);
+    padding: 5px 10px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--elaris-text);
+    box-shadow: var(--elaris-shadow-sm);
+    cursor: grab;
+    user-select: none;
+    transition: all 150ms ease;
+}
+
+.elaris-grid__group-chip:active {
+    cursor: grabbing;
+}
+
+.elaris-grid__group-chip:hover {
+    border-color: var(--elaris-primary);
+    background: var(--elaris-selected);
+}
+
+.elaris-grid__group-chip i {
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--elaris-text-secondary);
+    transition: color 150ms ease;
+}
+
+.elaris-grid__group-chip i:hover {
+    color: var(--elaris-danger);
+}
+
+.elaris-grid__group-chip-icon {
+    font-size: 14px;
+    margin: 0 4px;
+    cursor: pointer;
+    color: var(--elaris-text-secondary);
+    transition: all 150ms ease;
+    display: flex;
+    align-items: center;
+}
+
+.elaris-grid__group-chip-icon:hover {
+    color: var(--elaris-primary) !important;
+}
+
+.elaris-grid__group-chip-sort--active,
+.elaris-grid__group-chip-filter--active {
+    color: var(--elaris-primary) !important;
+}
+
+.elaris-grid__group-chip-filter--active {
+    background-color: var(--elaris-selected);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.elaris-grid__group-row {
+    background-color: var(--elaris-bg-alt);
+    font-weight: inherit;
+    border-bottom: 1px solid var(--elaris-border-light);
+    position: sticky;
+    top: 36px;
+    /* Below header */
+    z-index: 5;
+}
+
+.elaris-grid__group-row--bold {
+    font-weight: 600;
+}
+
+.elaris-grid__group-cell {
+    display: flex;
+    align-items: center;
+    padding: var(--elaris-spacing-sm) var(--elaris-spacing-md);
+    gap: var(--elaris-spacing-sm);
+}
+
+/* Columnar Grouping Indent Cells */
+.elaris-grid__cell--group-indent {
+    padding: 0;
+    justify-content: center;
+    background-color: transparent;
+}
+
+/* Remove vertical borders for indent columns to form continuous space */
+.elaris-grid--column-lines .elaris-grid__cell--group-indent {
+    border-right: none !important;
+    border-left: none !important;
+}
+
+.elaris-grid__cell--group-toggle {
+    justify-content: center;
+    padding: 0;
+}
+
+/* Toggle Cell - Remove right border if in column-lines mode to blend with caption */
+.elaris-grid--column-lines .elaris-grid__cell--group-toggle {
+    border-right: none !important;
+}
+
+.elaris-grid__group-caption-cell {
+    border-left: none !important;
+}
+
+.elaris-grid__group-toggle {
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--elaris-text-secondary);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 150ms ease;
+}
+
+.elaris-grid__group-toggle:hover {
+    color: var(--elaris-primary);
+}
+
+.elaris-grid__group-content {
+    font-size: 13px;
+    color: var(--elaris-text-color);
+}
+
+.elaris-grid__group-continuation {
+    font-style: italic;
+    color: var(--elaris-text-secondary);
+    font-weight: 400;
+}
+
+.elaris-grid--borders .elaris-grid__group-row {
+    border-left: 1px solid var(--elaris-border);
+    border-right: 1px solid var(--elaris-border);
+}
+
+/* Drag & Drop Visuals */
+.elaris-grid__cell--header[draggable="true"] {
+    cursor: grab;
+}
+
+.elaris-grid__cell--header[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.elaris-grid__cell--dragging {
+    opacity: 0.5;
+    background-color: var(--elaris-primary-lightest) !important;
+}
+
+/* ==========================================================================
+   Summaries & Footer
+   ========================================================================== */
+
+/* --- Sticky Bottom Panel (wraps footer + pager) --- */
+.elaris-grid__bottom-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+.elaris-grid__footer {
+    min-width: 100%;
+    width: fit-content;
+}
+
+.elaris-grid__row--footer {
+    display: flex;
+    /* Reset grid properties inherited from .elaris-grid__row */
+    grid-template-columns: none;
+    grid-column: auto;
+    border-top: 1px solid var(--elaris-border-light);
+    border-bottom: none;
+    background: var(--elaris-bg);
+    font-weight: 600;
+}
+
+.elaris-grid__cell--footer {
+    padding: 10px var(--elaris-spacing-lg);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    flex-grow: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Suppress column lines on footer — clean DevExpress-style look */
+.elaris-grid--column-lines .elaris-grid__cell--footer {
+    border-right: none;
+}
+
+.elaris-grid__summary-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+
+.elaris-grid__summary-item {
+    font-size: 12px;
+    color: var(--elaris-text);
+    white-space: nowrap;
+}
+
+.elaris-grid__summary-item--bold {
+    font-weight: 600;
+}
+
+.elaris-grid__cell--right .elaris-grid__summary-item {
+    text-align: right;
+}
+
+.elaris-grid__cell--center .elaris-grid__summary-item {
+    text-align: center;
+}
+
+/* === Group Footers === */
+.elaris-grid__group-footer {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    background-color: var(--elaris-bg-alt);
+    border-bottom: 1px solid var(--elaris-border-light);
+}
+
+.elaris-grid__group-footer-cell {
+    padding: 8px var(--elaris-spacing-lg);
+    border-top: 1px solid var(--elaris-border-light);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+.elaris-grid__group-footer .elaris-grid__summary-item {
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Pager
+   ========================================================================== */
+
+.elaris-grid__pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--elaris-spacing-lg);
+    padding: var(--elaris-spacing-sm) var(--elaris-spacing-lg);
+    background: var(--elaris-bg);
+    border-top: 1px solid var(--elaris-border);
+    font-size: var(--elaris-font-size-sm);
+    color: var(--elaris-text-secondary);
+    min-height: 44px;
+    user-select: none;
+}
+
+/* Pager sits outside the scrollable wrapper — give it matching borders */
+.elaris-grid--borders~.elaris-grid__pager {
+    border: 1px solid var(--elaris-border);
+    border-top: 1px solid var(--elaris-border);
+    border-radius: 0 0 var(--elaris-radius) var(--elaris-radius);
+}
+
+/* Remove bottom radius from wrapper when pager follows */
+.elaris-grid--borders:has(~ .elaris-grid__pager) {
+    border-radius: var(--elaris-radius) var(--elaris-radius) 0 0;
+}
+
+.elaris-grid__pager-right {
+    display: flex;
+    align-items: center;
+    gap: var(--elaris-spacing-md);
+}
+
+/* --- Page Navigator --- */
+.elaris-grid__pager-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.elaris-grid__pager-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: var(--elaris-radius-sm);
+    background: transparent;
+    color: var(--elaris-text-secondary);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 150ms ease;
+    line-height: 1;
+}
+
+.elaris-grid__pager-btn:hover:not(:disabled):not(.elaris-grid__pager-btn--active) {
+    background: var(--elaris-hover);
+    color: var(--elaris-text-color);
+    border-color: var(--elaris-border-light);
+}
+
+.elaris-grid__pager-btn--active {
+    background: var(--elaris-primary);
+    color: var(--elaris-primary-foreground);
+    border-color: var(--elaris-primary);
+    font-weight: 600;
+    cursor: default;
+}
+
+.elaris-grid__pager-btn--disabled,
+.elaris-grid__pager-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.elaris-grid__pager-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 32px;
+    font-size: 14px;
+    color: var(--elaris-text-muted);
+    letter-spacing: 2px;
+}
+
+/* --- Page Size Selector --- */
+.elaris-grid__pager-sizes {
+    display: flex;
+    align-items: center;
+    gap: var(--elaris-spacing-xs);
+}
+
+/* Pill buttons row */
+.elaris-grid__pager-size-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.elaris-grid__pager-size-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius);
+    background: transparent;
+    color: var(--elaris-text-secondary);
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+    line-height: 1;
+}
+
+.elaris-grid__pager-size-pill:hover:not(.elaris-grid__pager-size-pill--active) {
+    background: var(--elaris-hover);
+    color: var(--elaris-text-color);
+    border-color: var(--elaris-border-strong);
+}
+
+.elaris-grid__pager-size-pill--active {
+    background: var(--elaris-primary);
+    color: #fff;
+    border-color: var(--elaris-primary);
+    cursor: default;
+}
+
+/* Select fallback (hidden by default) */
+.elaris-grid__pager-select {
+    display: none;
+    appearance: auto;
+    padding: 4px 8px;
+    border: 1px solid var(--elaris-border);
+    border-radius: var(--elaris-radius);
+    background: var(--elaris-surface);
+    color: var(--elaris-text-color);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+    height: 30px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.elaris-grid__pager-select:hover {
+    border-color: var(--elaris-primary);
+}
+
+.elaris-grid__pager-select:focus {
+    border-color: var(--elaris-primary);
+    box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+}
+
+/* Responsive: swap pills → select on narrow screens */
+@media (max-width: 600px) {
+    .elaris-grid__pager-size-pills {
+        display: none;
+    }
+
+    .elaris-grid__pager-select {
+        display: block;
+    }
+}
+
+/* --- Info Text --- */
+.elaris-grid__pager-info {
+    font-size: 13px;
+    color: var(--elaris-text-secondary);
+    white-space: nowrap;
+}
+
+/* --- Page Label (Compact Mode) --- */
+.elaris-grid__pager-label {
+    font-size: 13px;
+    color: var(--elaris-text-secondary);
+    padding: 0 var(--elaris-spacing-sm);
+    white-space: nowrap;
+}
+
+/* --- Compact Mode --- */
+.elaris-grid__pager--compact {
+    gap: var(--elaris-spacing-sm);
+}
+
+.elaris-grid__pager--compact .elaris-grid__pager-btn {
+    min-width: 28px;
+    height: 28px;
+    font-size: 12px;
+}
+
+.elaris-grid__pager--compact .elaris-grid__pager-select {
+    height: 26px;
+    font-size: 12px;
+    padding: 2px 6px;
+}

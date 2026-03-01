@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elaris UI — Component Showcase</title>
+    <link rel="stylesheet" href="css/elaris-theme.css" />
+    <link rel="stylesheet" href="assets/icons/remixicon/remixicon.css" />
+    <link rel="stylesheet" href="css/components/inputs.css" />
+    <style>
+        /* ===== Page Shell ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ===== Layout ===== */
+        .page-wrapper {
+            display: flex;
+            min-height: 100vh;
+            background: var(--elaris-bg);
+        }
+
+        .content-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--elaris-bg-alt);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--elaris-bg-alt);
+            border-right: 1px solid var(--elaris-border);
+            padding: 24px 16px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            flex-shrink: 0;
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar {
+                display: block;
+            }
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--elaris-text-secondary);
+            margin-bottom: 20px;
+            padding: 0 12px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-nav li {
+            margin: 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: var(--elaris-text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .sidebar-nav a i:not(.ri-arrow-down-s-line) {
+            font-size: 18px;
+            opacity: 0.6;
+            width: 20px;
+            text-align: center;
+            transition: opacity 200ms ease;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--elaris-surface);
+            color: var(--elaris-text-color);
+            box-shadow: var(--elaris-shadow);
+        }
+
+        .sidebar-nav a:hover i {
+            opacity: 1;
+        }
+
+        .sidebar-nav a.active {
+            background: var(--elaris-surface);
+            color: var(--elaris-primary);
+            font-weight: 600;
+            box-shadow: var(--elaris-shadow-md);
+        }
+
+        .sidebar-nav a.active i {
+            opacity: 1;
+            color: var(--elaris-primary);
+        }
+
+        /* Nav Groups */
+        .nav-group {
+            margin-top: 8px;
+            transition: all 200ms ease;
+        }
+
+        .nav-group.active .nav-group-title {
+            background: var(--elaris-surface);
+            color: var(--elaris-primary);
+            box-shadow: var(--elaris-shadow);
+        }
+
+        .nav-group.active .nav-group-title .group-label i,
+        .nav-group.active .nav-group-title .chevron {
+            color: var(--elaris-primary);
+            opacity: 1;
+        }
+
+        .nav-group-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--elaris-text-color);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background 200ms ease;
+            user-select: none;
+        }
+
+        .nav-group-title:hover {
+            background: var(--elaris-surface);
+            box-shadow: var(--elaris-shadow);
+        }
+
+        .nav-group-title .group-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-group-title .group-label i {
+            font-size: 18px;
+            color: var(--elaris-text-secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-group-title .chevron {
+            font-size: 16px;
+            color: var(--elaris-text-secondary);
+            opacity: 0.5;
+            transition: transform 250ms ease;
+        }
+
+        .nav-group--collapsed .chevron {
+            transform: rotate(-90deg);
+        }
+
+        .nav-group-content {
+            overflow: hidden;
+            transition: max-height 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+            max-height: 1000px;
+            /* Default expanded */
+        }
+
+        .nav-group--collapsed .nav-group-content {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .sub-nav {
+            list-style: none;
+            padding: 4px 0 4px 12px;
+            margin-left: 17px;
+            border-left: 2px solid var(--elaris-border);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sub-nav a {
+            padding: 6px 12px;
+            font-size: 13.5px;
+        }
+
+        .sub-nav a:hover {
+            background: transparent;
+            box-shadow: none;
+            color: var(--elaris-primary);
+        }
+
+        .sub-nav a.active {
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--elaris-primary);
+            font-weight: 600;
+        }
+
+        /* ===== Configurator ===== */
+        .config-panel {
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .config-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .config-item label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--elaris-text-secondary);
+        }
+
+        /* Adjustments for sidebar controls */
+        .config-panel .elaris-selectbox__display,
+        .config-panel .elaris-textbox__input {
+            background-color: var(--elaris-bg);
+            border-color: var(--elaris-border-strong);
+            height: 32px;
+            font-size: 12px;
+        }
+
+        .config-panel .elaris-switch-container {
+            padding: 0;
+        }
+
+        /* ===== Top Bar ===== */
+        .topbar {
+            background: var(--elaris-surface);
+            border-bottom: 1px solid var(--elaris-border);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--elaris-text-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: var(--elaris-text-secondary);
+            margin: 0;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .settings-trigger {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--elaris-text-secondary);
+            transition: all 0.2s ease;
+            background: var(--elaris-bg-alt);
+            border: 1px solid var(--elaris-border);
+        }
+
+        .settings-trigger:hover {
+            background: var(--elaris-hover);
+            color: var(--elaris-primary);
+            border-color: var(--elaris-primary);
+        }
+
+        .settings-trigger i {
+            font-size: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 40px 80px;
+        }
+
+        /* ===== Section ===== */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--elaris-text-color);
+            margin-bottom: 6px;
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--elaris-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        /* ===== Code Block ===== */
+        .code-block {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .code-block .kw {
+            color: #cba6f7;
+        }
+
+        /* keyword */
+        .code-block .fn {
+            color: #89b4fa;
+        }
+
+        /* function */
+        .code-block .str {
+            color: #a6e3a1;
+        }
+
+        /* string */
+        .code-block .prop {
+            color: #f9e2af;
+        }
+
+        /* property */
+        .code-block .cm {
+            color: #6c7086;
+        }
+
+        /* comment */
+        .code-block .num {
+            color: #fab387;
+        }
+
+        /* number */
+
+        /* ===== Toolbar ===== */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: #fff;
+            color: #333;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .btn:hover {
+            border-color: #4361ee;
+            color: #4361ee;
+            box-shadow: 0 2px 6px rgba(67, 97, 238, 0.15);
+        }
+
+        .btn--primary {
+            background: #4361ee;
+            border-color: #4361ee;
+            color: #fff;
+        }
+
+        .btn--primary:hover {
+            background: #3a56d4;
+            box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+        }
+
+        /* ===== Theme Toggle Card ===== */
+        .theme-card {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .theme-option {
+            padding: 8px 16px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            background: #fff;
+            transition: all 150ms ease;
+        }
+
+        .theme-option:hover {
+            border-color: #4361ee;
+        }
+
+        .theme-option.active {
+            border-color: var(--elaris-primary);
+            background: var(--elaris-selected);
+            font-weight: 600;
+        }
+
+        /* ===== Drawer / Sheet ===== */
+        .elaris-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .elaris-drawer-overlay--open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .elaris-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--elaris-surface);
+            box-shadow: var(--elaris-shadow-lg);
+            z-index: 2001;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--elaris-border);
+        }
+
+        .elaris-drawer--open {
+            right: 0;
+        }
+
+        .elaris-drawer__header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--elaris-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .elaris-drawer__title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--elaris-text-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .elaris-drawer__close {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--elaris-text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .elaris-drawer__close:hover {
+            color: var(--elaris-text-color);
+        }
+
+        .elaris-drawer__content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .config-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .theme-option .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        /* ===== Preset Selector Grid ===== */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .preset-card {
+            background: var(--elaris-surface);
+            border: 1px solid var(--elaris-border-strong);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .preset-card:hover {
+            border-color: var(--elaris-primary);
+            box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+            transform: translateY(-2px);
+        }
+
+        .preset-card.active {
+            border-color: var(--elaris-primary);
+            box-shadow: 0 0 0 3px var(--elaris-focus-ring);
+        }
+
+        .preset-card__color {
+            flex: 1;
+            width: 100%;
+            background: var(--preset-primary);
+        }
+
+        .preset-card__label {
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            background: var(--elaris-surface);
+            color: var(--elaris-text-color);
+            border-top: 1px solid var(--elaris-border);
+        }
+
+        .preset-card.active .preset-card__label {
+            background: var(--elaris-primary-light);
+            color: var(--elaris-primary);
+        }
+
+        /* Define preset colors for the cards themselves */
+        .preset-card[data-id="default"] {
+            --preset-primary: #4361ee;
+        }
+
+        .preset-card[data-id="emerald"] {
+            --preset-primary: #10b981;
+        }
+
+        .preset-card[data-id="rose"] {
+            --preset-primary: #f43f5e;
+        }
+
+        .preset-card[data-id="amber"] {
+            --preset-primary: #f59e0b;
+        }
+
+        .preset-card[data-id="indigo"] {
+            --preset-primary: #6366f1;
+        }
+
+        .preset-card[data-id="slate"] {
+            --preset-primary: #475569;
+        }
+
+        .preset-card[data-id="midnight"] {
+            --preset-primary: #4D3A4D;
+        }
+
+        .preset-card[data-id="aqua"] {
+            --preset-primary: #43D9E7;
+        }
+
+        .preset-card[data-id="charcoal"] {
+            --preset-primary: #2B2024;
+        }
+
+        .preset-card[data-id="gold"] {
+            --preset-primary: #FFD716;
+        }
+
+        .preset-card[data-id="navy"] {
+            --preset-primary: #3B4A6B;
+        }
+
+        .preset-card[data-id="lavender"] {
+            --preset-primary: #7A56D0;
+        }
+
+        .preset-card[data-id="sky"] {
+            --preset-primary: #DAEAF7;
+        }
+
+        .preset-card[data-id="peach"] {
+            --preset-primary: #FFF5F4;
+        }
+
+        .preset-card[data-id="deep-blue"] {
+            --preset-primary: #1A273A;
+        }
+
+        .preset-card[data-id="lime"] {
+            --preset-primary: #FAFFA3;
+        }
+
+        .preset-card[data-id="cream"] {
+            --preset-primary: #FFEED0;
+        }
+
+        .preset-card[data-id="violet"] {
+            --preset-primary: #9765C8;
+        }
+
+        .preset-card[data-id="stone"] {
+            --preset-primary: #E2DED3;
+        }
+
+        .preset-card[data-id="steel"] {
+            --preset-primary: #4A89AC;
+        }
+
+        .preset-card[data-id="coral"] {
+            --preset-primary: #ED743F;
+        }
+
+        .preset-card[data-id="gray"] {
+            --preset-primary: #3F3F3F;
+        }
+
+        /* ===== Master Showcase Layout ===== */
+        .master-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            background: var(--elaris-surface);
+            border: 1px solid var(--elaris-border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: var(--elaris-shadow-sm);
+        }
+
+        .showcase-grid-area {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .master-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--elaris-border);
+        }
+
+        .config-group__content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .config-group__content-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .config-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .config-group__title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--elaris-text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            padding: 4px 0;
+            transition: color 0.2s;
+        }
+
+        .toggle-item:hover {
+            color: var(--elaris-primary);
+        }
+
+        .toggle-item span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .showcase-grid-area {
+            min-width: 0;
+            /* Prevents overflow */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (max-width: 1024px) {
+            .master-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .master-controls {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--elaris-border);
+                padding-bottom: 24px;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .config-group {
+                flex: 1;
+                min-width: 150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .master-showcase {
+                padding: 16px;
+            }
+
+            .master-controls {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== Theme Drawer ===== -->
+    <div class="elaris-drawer-overlay" id="drawer-overlay" onclick="ThemeManager.toggleDrawer()"></div>
+    <div class="elaris-drawer" id="theme-drawer">
+        <div class="elaris-drawer__header">
+            <div class="elaris-drawer__title">
+                <i class="ri-settings-3-line"></i> Visual Configurator
+            </div>
+            <i class="ri-close-line elaris-drawer__close" onclick="ThemeManager.toggleDrawer()"></i>
+        </div>
+        <div class="elaris-drawer__content">
+            <div class="config-panel">
+                <div class="config-item">
+                    <label>Dark Mode</label>
+                    <div id="config-dark-mode"></div>
+                </div>
+                <div class="config-item">
+                    <label>Theme Preset</label>
+                    <div class="preset-grid" id="config-preset-grid">
+                        <div class="preset-card active" data-id="default">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Default</div>
+                        </div>
+                        <div class="preset-card" data-id="emerald">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Emerald</div>
+                        </div>
+                        <div class="preset-card" data-id="rose">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Rose</div>
+                        </div>
+                        <div class="preset-card" data-id="amber">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Amber</div>
+                        </div>
+                        <div class="preset-card" data-id="indigo">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Indigo</div>
+                        </div>
+                        <div class="preset-card" data-id="slate">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Slate</div>
+                        </div>
+                        <div class="preset-card" data-id="midnight">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Midnight</div>
+                        </div>
+                        <div class="preset-card" data-id="aqua">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Aqua</div>
+                        </div>
+                        <div class="preset-card" data-id="charcoal">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Charcoal</div>
+                        </div>
+                        <div class="preset-card" data-id="gold">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Gold</div>
+                        </div>
+                        <div class="preset-card" data-id="navy">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Navy</div>
+                        </div>
+                        <div class="preset-card" data-id="lavender">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Lavender</div>
+                        </div>
+                        <div class="preset-card" data-id="sky">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Sky</div>
+                        </div>
+                        <div class="preset-card" data-id="peach">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Peach</div>
+                        </div>
+                        <div class="preset-card" data-id="deep-blue">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Deep Blue</div>
+                        </div>
+                        <div class="preset-card" data-id="lime">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Lime</div>
+                        </div>
+                        <div class="preset-card" data-id="cream">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Cream</div>
+                        </div>
+                        <div class="preset-card" data-id="violet">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Violet</div>
+                        </div>
+                        <div class="preset-card" data-id="stone">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Stone</div>
+                        </div>
+                        <div class="preset-card" data-id="steel">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Steel</div>
+                        </div>
+                        <div class="preset-card" data-id="coral">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Coral</div>
+                        </div>
+                        <div class="preset-card" data-id="gray">
+                            <div class="preset-card__color"></div>
+                            <div class="preset-card__label">Gray</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <label>Corner Radius</label>
+                    <div id="config-radius"></div>
+                </div>
+                <div class="config-item">
+                    <label>Primary Override</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="color" id="config-primary-color"
+                            style="width: 50px; height: 32px; padding: 0; border: 1px solid var(--elaris-border); border-radius: 4px; cursor: pointer; background: none;">
+                        <span id="primary-hex"
+                            style="font-size: 11px; font-family: monospace; color: var(--elaris-text-secondary);">#4361ee</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <aside class="sidebar elaris-scrollable">
+            <div class="sidebar-title">Elaris UI Library</div>
+            <nav class="sidebar-nav">
+
+                <!-- Group: Basic Components -->
+                <div class="nav-group">
+                    <div class="nav-group-title">
+                        <div class="group-label"><i class="ri-stack-line"></i> Basic Components</div>
+                        <i class="ri-arrow-down-s-line chevron"></i>
+                    </div>
+                    <div class="nav-group-content">
+                        <ul class="sub-nav">
+                            <li><a href="#button-showcase"><i class="ri-hand-click-line"></i> Buttons</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Group: Form Inputs -->
+                <div class="nav-group">
+                    <div class="nav-group-title">
+                        <div class="group-label"><i class="ri-edit-box-line"></i> Form Inputs</div>
+                        <i class="ri-arrow-down-s-line chevron"></i>
+                    </div>
+                    <div class="nav-group-content">
+                        <ul class="sub-nav">
+                            <li><a href="#input-textbox"><i class="ri-text"></i> TextBox</a></li>
+                            <li><a href="#input-checkbox"><i class="ri-checkbox-line"></i> CheckBox & Switch</a></li>
+                            <li><a href="#input-selectbox"><i class="ri-list-check"></i> SelectBox</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Group: Data Grid -->
+                <div class="nav-group">
+                    <div class="nav-group-title">
+                        <div class="group-label"><i class="ri-table-2"></i> Data Grid</div>
+                        <i class="ri-arrow-down-s-line chevron"></i>
+                    </div>
+                    <div class="nav-group-content">
+                        <ul class="sub-nav">
+                            <li><a href="#basic-usage" class="active"><i class="ri-layout-grid-line"></i> Basic
+                                    Usage</a></li>
+                            <li><a href="#group-summary"><i class="ri-survey-line"></i> Group Summaries</a></li>
+                            <li><a href="#master-showcase"><i class="ri-rocket-line"></i> Master Showcase</a></li>
+                            <li><a href="#grid-paging"><i class="ri-pages-line"></i> Paging</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+        <div class="content-wrapper">
+            <!-- ===== Top Bar ===== -->
+            <div class="topbar">
+                <div class="topbar-info">
+                    <h1>Elaris UI <span class="badge">v0.1.0</span></h1>
+                    <p>Vanilla JavaScript UI Components — Development Showcase</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="settings-trigger" onclick="ThemeManager.toggleDrawer()" title="Visual Config">
+                        <i class="ri-settings-3-line"></i>
+                    </div>
+                </div>
+            </div>
+
+            <main class="main-content">
+
+                <!-- ===== Section 0: Buttons ===== -->
+                <div class="section" id="button-showcase">
+                    <h2 class="section-title">🔘 Buttons</h2>
+                    <p class="section-desc">
+                        Versatile button component with multiple variants, sizes, and icon support.
+                    </p>
+
+                    <div class="code-block">
+                        <span class="kw">var</span> btn = <span class="kw">new</span> <span
+                            class="fn">Elaris.ui.Button</span>(<span class="str">'#btnPrimary'</span>, {<br>
+                        &nbsp;&nbsp;<span class="prop">text</span>: <span class="str">'Click Me'</span>,<br>
+                        &nbsp;&nbsp;<span class="prop">type</span>: <span class="str">'primary'</span>,<br>
+                        &nbsp;&nbsp;<span class="prop">icon</span>: <span class="str">'ri-add-line'</span>,<br>
+                        &nbsp;&nbsp;<span class="prop">onClick</span>: (e) => console.log(<span
+                            class="str">'Clicked!'</span>)<br>
+                        });
+                    </div>
+
+                    <h3 style="font-size: 14px; margin-bottom: 12px; color: #475569;">Variants</h3>
+                    <div class="toolbar" style="margin-bottom: 32px;">
+                        <div id="btnPrimary"></div>
+                        <div id="btnSecondary"></div>
+                        <div id="btnDanger"></div>
+                        <div id="btnOutline"></div>
+                        <div id="btnGhost"></div>
+                    </div>
+
+                    <h3 style="font-size: 14px; margin-bottom: 12px; color: #475569;">Sizes & Icons</h3>
+                    <div class="toolbar">
+                        <div id="btnSmall"></div>
+                        <div id="btnMedium"></div>
+                        <div id="btnLarge"></div>
+                        <div id="btnIconOnly"></div>
+                        <div id="btnDisabled"></div>
+                    </div>
+
+                    <div class="section" id="input-textbox">
+                        <h2 class="section-title">⌨️ TextBox</h2>
+                        <p class="section-desc">
+                            Support for text, numbers, and passwords with leading/trailing icons and validation
+                            states.
+                        </p>
+                        <div class="toolbar"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                            <div id="textInputStandard"></div>
+                            <div id="textInputPassword"></div>
+                            <div id="textInputIcon"></div>
+                            <div id="textInputError"></div>
+                        </div>
+
+                        <h3 style="font-size: 14px; margin: 20px 0 12px; color: #475569;">Input Groups (Button
+                            Addons)</h3>
+                        <div class="toolbar" style="max-width: 400px;">
+                            <div id="textInputGroup"></div>
+                        </div>
+                    </div>
+
+                    <div class="section" id="input-checkbox">
+                        <h2 class="section-title">✅ CheckBox & Switch</h2>
+                        <p class="section-desc">
+                            Premium animated boolean selectors for forms and settings.
+                        </p>
+                        <div class="toolbar" style="display: flex; gap: 40px; align-items: center;">
+                            <div id="checkboxStandard"></div>
+                            <div id="switchStandard"></div>
+                        </div>
+                    </div>
+
+                    <div class="section" id="input-selectbox">
+                        <h2 class="section-title">🔼 SelectBox (Dropdown)</h2>
+                        <p class="section-desc">
+                            Searchable single-select dropdown with custom styling and theme support.
+                        </p>
+                        <div class="toolbar" style="max-width: 400px;">
+                            <div id="selectBoxStandard" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Section 1: Basic DataGrid ===== -->
+                <div class="section" id="basic-usage">
+                    <h2 class="section-title">📊 DataGrid — Basic Usage</h2>
+                    <p class="section-desc">
+                        Click any column header to sort ascending/descending. All columns are sortable by default.
+                    </p>
+
+                    <div class="code-block">
+                        <span class="kw">var</span> grid = <span class="kw">new</span> <span
+                            class="fn">Elaris.ui.DataGrid</span>(<span class="str">'#basicGrid'</span>, {<br>
+                        &nbsp;&nbsp;<span class="prop">columns</span>: [<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="prop">field</span>: <span class="str">'id'</span>,
+                        <span class="prop">caption</span>: <span class="str">'ID'</span> },<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="prop">field</span>: <span class="str">'name'</span>,
+                        <span class="prop">caption</span>: <span class="str">'Full Name'</span> },<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="prop">field</span>: <span
+                            class="str">'department'</span>,
+                        <span class="prop">caption</span>: <span class="str">'Department'</span> },<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="prop">field</span>: <span class="str">'salary'</span>,
+                        <span class="prop">caption</span>: <span class="str">'Salary'</span> }<br>
+                        &nbsp;&nbsp;],<br>
+                        &nbsp;&nbsp;<span class="prop">dataSource</span>: employees <span class="cm">// array of
+                            objects</span><br>
+                        });
+                    </div>
+
+                    <div id="basicGrid"></div>
+                </div>
+
+                <!-- ===== Section 2: Group Summary DataGrid ===== -->
+                <div class="section" id="group-summary">
+                    <h2 class="section-title">Grouping & Summaries</h2>
+                    <p class="section-desc">
+                        Advanced grouping with inline summaries, column-aligned summaries, and group footers.
+                    </p>
+
+                    <div id="groupSummaryGrid"></div>
+                </div>
+
+                <!-- ===== Master Showcase: The Interactive Demo ===== -->
+                <div class="section" id="master-showcase">
+                    <h2 class="section-title">🚀 Interactive Feature Showcase</h2>
+                    <p class="section-desc">
+                        Explore the full power of the Elaris DataGrid by toggling features live. The control panel below
+                        uses the public <code>option()</code> API to update the grid in real-time.
+                    </p>
+
+                    <div class="master-showcase">
+                        <div class="showcase-grid-area">
+                            <div id="masterGrid"></div>
+                        </div>
+
+                        <div class="master-controls" id="grid-controls-panel">
+                            <!-- JS will populate interactive switches here for cleanliness -->
+                            <div class="config-group">
+                                <div class="config-group__title">Layout & Visuals</div>
+                                <div id="ctrl-showBorders"></div>
+                                <div id="ctrl-showColumnLines"></div>
+                                <div id="ctrl-rowAlternation"></div>
+                                <div id="ctrl-wordWrap"></div>
+                                <div id="ctrl-columnAutoWidth"></div>
+                            </div>
+
+                            <div class="config-group">
+                                <div class="config-group__title">Functionality</div>
+                                <div id="ctrl-allowSorting"></div>
+                                <div id="ctrl-allowFiltering"></div>
+                                <div id="ctrl-allowGrouping"></div>
+                                <div id="ctrl-columnResizing"></div>
+                            </div>
+
+                            <div class="config-group">
+                                <div class="config-group__title">Interaction & Defaults</div>
+                                <div class="config-group__title">Selection Mode</div>
+                                <div class="config-group__content-row">
+                                    <div id="ctrl-selection-none"></div>
+                                    <div id="ctrl-selection-single"></div>
+                                    <div id="ctrl-selection-multiple"></div>
+                                </div>
+                                <div id="ctrl-focusedRow"></div>
+                                <div id="ctrl-hoverState"></div>
+
+                                <button class="elaris-btn elaris-btn--outline elaris-btn--small"
+                                    onclick="resetMasterGrid()" style="width: 100%; margin-top: auto;">
+                                    <i class="ri-refresh-line"></i> Reset Defaults
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search Panel Config -->
+                        <div class="config-group">
+                            <div class="config-group__title">Search Panel</div>
+                            <div class="config-group__content">
+                                <div id="searchPanelEnabled"></div>
+                                <div id="searchMode"></div>
+                                <div id="searchDelay"></div>
+                            </div>
+                        </div>
+
+                        <!-- Data & Performance -->
+                    </div>
+                </div>
+                <!-- ===== Section: Paging Demo ===== -->
+                <div class="section" id="grid-paging">
+                    <h2 class="section-title">📄 Paging</h2>
+                    <p class="section-desc">
+                        Pagination with grouped data. Groups that span across pages show continuation annotations.
+                        Use the page size selector and navigation buttons to explore.
+                    </p>
+
+                    <div class="code-block">
+                        <span class="kw">var</span> grid = <span class="kw">new</span> <span
+                            class="fn">Elaris.ui.DataGrid</span>(<span class="str">'#pagingGrid'</span>, {<br>
+                        &nbsp;&nbsp;<span class="prop">paging</span>: { <span class="prop">enabled</span>: <span
+                            class="kw">true</span>, <span class="prop">pageSize</span>: <span class="str">10</span>
+                        },<br>
+                        &nbsp;&nbsp;<span class="prop">pager</span>: {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">showPageSizeSelector</span>: <span
+                            class="kw">true</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">showInfo</span>: <span class="kw">true</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">allowedPageSizes</span>: [<span class="str">5</span>,
+                        <span class="str">10</span>, <span class="str">20</span>, <span class="str">'all'</span>]<br>
+                        &nbsp;&nbsp;}<br>
+                        });
+                    </div>
+
+                    <div id="pagingGrid"></div>
+                </div>
+
+            </main>
+
+            <div class="footer">
+                Elaris UI v0.1.0 &mdash; Development Showcase &mdash; Zero Dependencies
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Scripts ===== -->
+    <script src="dist/elaris-ui.js"></script>
+    <script>
+        // =====================================================================
+        //  Sample Data
+        // =====================================================================
+
+        var employees = [
+            { id: 1, name: 'Alice Johnson', department: 'Engineering', salary: 95000, role: 'Senior Engineer', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 2, name: 'Bob Smith', department: 'Marketing', salary: 72000, role: 'Campaign Manager', tag1: 'B', tag2: 'Inactive', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 3, name: 'Carol Williams', department: 'Engineering', salary: 88000, role: 'Full-Stack Dev', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 4, name: 'David Brown', department: 'HR', salary: 65000, role: 'Recruiter', tag1: 'C', tag2: 'Pending', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 5, name: 'Eva Martinez', department: 'Finance', salary: 91000, role: 'Financial Analyst', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 6, name: 'Frank Davis', department: 'Marketing', salary: 78000, role: 'Content Lead', tag1: 'A', tag2: 'Inactive', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 7, name: 'Grace Lee', department: 'Engineering', salary: 102000, role: 'Tech Lead', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 8, name: 'Henry Wilson', department: 'Operations', salary: 69000, role: 'Logistics Coord.', tag1: 'B', tag2: 'Pending', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 9, name: 'Irene Taylor', department: 'Design', salary: 83000, role: 'UI Designer', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 10, name: 'James Anderson', department: 'Engineering', salary: 97000, role: 'DevOps Engineer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 11, name: 'Karen Thomas', department: 'Finance', salary: 86000, role: 'Accountant', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 12, name: 'Leo Moore', department: 'Marketing', salary: 74000, role: 'SEO Specialist', tag1: 'A', tag2: 'Inactive', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 13, name: 'Mia White', department: 'HR', salary: 71000, role: 'Benefits Coordinator', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 14, name: 'Noah Harris', department: 'Engineering', salary: 105000, role: 'Principal Engineer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 15, name: 'Olivia Clark', department: 'Operations', salary: 67000, role: 'Operations Manager', tag1: 'A', tag2: 'Pending', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 16, name: 'Paul Lewis', department: 'Design', salary: 89000, role: 'UX Researcher', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 17, name: 'Quinn Walker', department: 'Finance', salary: 93000, role: 'Controller', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 18, name: 'Rachel Hall', department: 'Marketing', salary: 76000, role: 'Brand Manager', tag1: 'A', tag2: 'Inactive', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 19, name: 'Sam Young', department: 'Engineering', salary: 99000, role: 'Backend Developer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 20, name: 'Tina King', department: 'HR', salary: 68000, role: 'Training Lead', tag1: 'C', tag2: 'Pending', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 21, name: 'Ulysses Wright', department: 'Operations', salary: 72000, role: 'Supply Chain Analyst', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 22, name: 'Violet Scott', department: 'Design', salary: 91000, role: 'Creative Director', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 23, name: 'Walter Green', department: 'Engineering', salary: 94000, role: 'QA Engineer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 24, name: 'Xena Adams', department: 'Finance', salary: 82000, role: 'Payroll Specialist', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 25, name: 'Yuri Nelson', department: 'Marketing', salary: 81000, role: 'Digital Strategist', tag1: 'B', tag2: 'Inactive', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 26, name: 'Zoe Carter', department: 'HR', salary: 73000, role: 'HR Manager', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 27, name: 'Aaron Mitchell', department: 'Engineering', salary: 108000, role: 'Architect', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 28, name: 'Bella Perez', department: 'Design', salary: 79000, role: 'Graphic Designer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 29, name: 'Carlos Roberts', department: 'Operations', salary: 64000, role: 'Warehouse Lead', tag1: 'C', tag2: 'Pending', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 30, name: 'Diana Turner', department: 'Finance', salary: 88000, role: 'Budget Analyst', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 31, name: 'Ethan Phillips', department: 'Marketing', salary: 69000, role: 'Social Media Mgr', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 32, name: 'Fiona Campbell', department: 'Engineering', salary: 96000, role: 'Frontend Developer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 33, name: 'George Parker', department: 'HR', salary: 62000, role: 'Onboarding Specialist', tag1: 'A', tag2: 'Inactive', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 34, name: 'Hannah Evans', department: 'Design', salary: 85000, role: 'Motion Designer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 35, name: 'Ivan Edwards', department: 'Operations', salary: 71000, role: 'Fleet Manager', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 36, name: 'Julia Collins', department: 'Finance', salary: 95000, role: 'Senior Accountant', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 37, name: 'Kyle Stewart', department: 'Engineering', salary: 101000, role: 'Site Reliability Eng', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 38, name: 'Luna Sanchez', department: 'Marketing', salary: 77000, role: 'Email Marketing Mgr', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 39, name: 'Mason Morris', department: 'HR', salary: 66000, role: 'Comp & Benefits Analyst', tag1: 'A', tag2: 'Pending', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 40, name: 'Nadia Rogers', department: 'Design', salary: 87000, role: 'Product Designer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 41, name: 'Oscar Reed', department: 'Engineering', salary: 93000, role: 'Data Engineer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 42, name: 'Priya Cook', department: 'Operations', salary: 68000, role: 'Procurement Officer', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 43, name: 'Quincy Morgan', department: 'Finance', salary: 90000, role: 'Risk Analyst', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 44, name: 'Rosa Bell', department: 'Marketing', salary: 73000, role: 'PR Specialist', tag1: 'C', tag2: 'Inactive', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 45, name: 'Sean Murphy', department: 'Engineering', salary: 98000, role: 'ML Engineer', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 46, name: 'Tara Bailey', department: 'HR', salary: 70000, role: 'People Operations', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 47, name: 'Uma Rivera', department: 'Design', salary: 82000, role: 'Interaction Designer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 48, name: 'Victor Cooper', department: 'Operations', salary: 74000, role: 'Quality Manager', tag1: 'A', tag2: 'Pending', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 49, name: 'Wendy Richardson', department: 'Finance', salary: 84000, role: 'Tax Specialist', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 50, name: 'Xavier Cox', department: 'Engineering', salary: 107000, role: 'Security Engineer', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 51, name: 'Yasmine Howard', department: 'Marketing', salary: 80000, role: 'Growth Analyst', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 52, name: 'Zachary Ward', department: 'HR', salary: 63000, role: 'Diversity Officer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 53, name: 'Amelia Torres', department: 'Design', salary: 90000, role: 'Design Systems Lead', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 54, name: 'Brandon Peterson', department: 'Engineering', salary: 92000, role: 'Cloud Engineer', tag1: 'A', tag2: 'Active', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 55, name: 'Chloe Gray', department: 'Operations', salary: 66000, role: 'Facilities Coord.', tag1: 'B', tag2: 'Pending', tag3: 'v2', tag4: 'Z', tag5: 'X' },
+            { id: 56, name: 'Derek Ramirez', department: 'Finance', salary: 87000, role: 'Audit Manager', tag1: 'C', tag2: 'Active', tag3: 'v3', tag4: 'Y', tag5: 'Z' },
+            { id: 57, name: 'Elena James', department: 'Marketing', salary: 75000, role: 'Event Coordinator', tag1: 'A', tag2: 'Inactive', tag3: 'v1', tag4: 'X', tag5: 'Y' },
+            { id: 58, name: 'Felix Watson', department: 'Engineering', salary: 103000, role: 'Platform Engineer', tag1: 'B', tag2: 'Active', tag3: 'v2', tag4: 'Z', tag5: 'X' }
+        ].map(emp => {
+            // Fill in the rest of the 20 tags with dummy values
+            for (let i = 6; i <= 20; i++) {
+                emp['tag' + i] = 'Val' + (emp.id % 3 + i);
+            }
+            return emp;
+        });
+
+        var newEmployees = [
+            { id: 101, name: 'Zara Ahmed', department: 'Design', salary: 85000 },
+            { id: 102, name: 'Yuki Tanaka', department: 'Engineering', salary: 97000 },
+            { id: 103, name: 'Xavier Props', department: 'Sales', salary: 73000 },
+            { id: 104, name: 'Wendy Okafor', department: 'Finance', salary: 82000 }
+        ];
+
+        var defaultColumns = [
+            { field: 'id', caption: 'ID', allowSorting: true },
+            { field: 'name', caption: 'Full Name', allowSorting: true },
+            { field: 'department', caption: 'Department', allowSorting: true },
+            { field: 'salary', caption: 'Salary', allowSorting: true }
+        ];
+
+        var extendedColumns = [
+            { field: 'id', caption: 'ID', allowSorting: true },
+            { field: 'name', caption: 'Full Name', allowSorting: true },
+            { field: 'role', caption: 'Role', allowSorting: true }
+        ];
+
+        // =====================================================================
+        //  Grid Instances
+        // =====================================================================
+
+        // 1. Basic grid
+        var basicGrid = new Elaris.ui.DataGrid('#basicGrid', {
+            columns: defaultColumns,
+            dataSource: employees
+        });
+
+        // 3. Group Summary Showcase
+        var groupSummaryGrid = new Elaris.ui.DataGrid('#groupSummaryGrid', {
+            columns: [
+                { field: 'id', caption: 'Invoice Number', width: 140 },
+                { field: 'date', caption: 'Order Date', alignment: 'center' },
+                { field: 'city', caption: 'City' },
+                { field: 'state', caption: 'State' },
+                { field: 'saleAmount', caption: 'Sale Amount', alignment: 'right', format: 'currency' },
+                { field: 'totalAmount', caption: 'Total Amount', alignment: 'right', format: 'currency' }
+            ],
+            dataSource: [
+                { id: 35711, date: '1/12/2014', city: 'San Jose', state: 'California', saleAmount: 16050, totalAmount: 16550, employee: 'Jim Packard' },
+                { id: 94726, date: '5/22/2014', city: 'San Jose', state: 'California', saleAmount: 20500, totalAmount: 20800, employee: 'Jim Packard' },
+                { id: 194877, date: '3/6/2014', city: 'San Jose', state: 'California', saleAmount: 4750, totalAmount: 4950, employee: 'Jim Packard' },
+                { id: 456781, date: '4/15/2014', city: 'Palo Alto', state: 'California', saleAmount: 12000, totalAmount: 12500, employee: 'Todd Hoffman' },
+                { id: 456782, date: '5/20/2014', city: 'Palo Alto', state: 'California', saleAmount: 11500, totalAmount: 11300, employee: 'Todd Hoffman' }
+            ],
+            grouping: { enabled: true, autoExpandAll: true },
+            groupPanel: { visible: true },
+            summary: {
+                groupItems: [
+                    {
+                        column: 'id',
+                        summaryType: 'count',
+                        displayFormat: '{0} orders',
+                    },
+                    {
+                        column: 'saleAmount',
+                        summaryType: 'max',
+                        valueFormat: 'currency',
+                        displayFormat: 'Max: {0}',
+                        showInGroupFooter: false,
+                        alignByColumn: true,
+                    },
+                    {
+                        column: 'totalAmount',
+                        summaryType: 'max',
+                        valueFormat: 'currency',
+                        displayFormat: 'Max: {0}',
+                        showInGroupFooter: false,
+                        alignByColumn: true,
+                    },
+                    {
+                        column: 'totalAmount',
+                        summaryType: 'sum',
+                        valueFormat: 'currency',
+                        displayFormat: 'Total: {0}',
+                        showInGroupFooter: true,
+                    }
+                ]
+            }
+        });
+
+        // Force initial grouping for the demo
+        groupSummaryGrid.option('grouping', { enabled: true, autoExpandAll: true });
+        // @ts-ignore
+        groupSummaryGrid._callbacks.onGroup('employee');
+
+        // 2. Master Showcase Deployment
+
+        // =====================================================================
+        //  Paging Demo Data & Grid
+        // =====================================================================
+        const pagingData = [];
+        const deptList = ['Engineering', 'Marketing', 'Finance', 'HR', 'Operations', 'Design'];
+        const rolesByDept = {
+            'Engineering': ['Senior Engineer', 'Full-Stack Dev', 'Tech Lead', 'DevOps', 'QA Engineer'],
+            'Marketing': ['Campaign Manager', 'Content Lead', 'SEO Specialist', 'Brand Manager'],
+            'Finance': ['Financial Analyst', 'Accountant', 'Controller', 'Payroll Specialist'],
+            'HR': ['Recruiter', 'HR Manager', 'Benefits Coordinator', 'Training Lead'],
+            'Operations': ['Logistics Coord.', 'Operations Manager', 'Supply Chain Analyst'],
+            'Design': ['UI Designer', 'UX Researcher', 'Creative Director', 'Graphic Designer']
+        };
+        const firstNames = ['Alice', 'Bob', 'Carol', 'David', 'Eva', 'Frank', 'Grace', 'Henry', 'Irene', 'James', 'Karen', 'Leo', 'Mia', 'Noah', 'Olivia', 'Paul', 'Quinn', 'Rachel', 'Sam', 'Tina'];
+        const lastNames = ['Johnson', 'Smith', 'Williams', 'Brown', 'Martinez', 'Davis', 'Lee', 'Wilson', 'Taylor', 'Anderson', 'Thomas', 'Moore', 'White', 'Harris', 'Clark'];
+        const cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'San Diego', 'Dallas', 'Austin', 'Denver', 'Seattle'];
+        const states = ['NY', 'CA', 'IL', 'TX', 'AZ', 'CA', 'TX', 'TX', 'CO', 'WA'];
+        const statuses = ['Active', 'On Leave', 'Probation', 'Active', 'Active'];
+        for (let i = 1; i <= 500; i++) {
+            const dept = deptList[i % deptList.length];
+            const roles = rolesByDept[dept];
+            const fn = firstNames[i % firstNames.length];
+            const ln = lastNames[i % lastNames.length];
+            const cityIdx = i % cities.length;
+            pagingData.push({
+                id: i,
+                name: fn + ' ' + ln,
+                email: fn.toLowerCase() + '.' + ln.toLowerCase() + '@elaris.io',
+                department: dept,
+                role: roles[i % roles.length],
+                salary: 55000 + Math.floor(Math.random() * 50000),
+                bonus: Math.floor(Math.random() * 10000),
+                hireDate: `${(i % 12) + 1}/${(i % 28) + 1}/20${14 + (i % 11)}`,
+                city: cities[cityIdx],
+                state: states[cityIdx],
+                rating: +(3 + Math.random() * 2).toFixed(1),
+                status: statuses[i % statuses.length],
+            });
+        }
+
+        const pagingGrid = new Elaris.ui.DataGrid('#pagingGrid', {
+            columns: [
+                { field: 'id', caption: 'ID', width: 60 },
+                { field: 'name', caption: 'Employee Name', width: 180 },
+                { field: 'email', caption: 'Email', width: 220 },
+                { field: 'department', caption: 'Department', width: 140, allowGrouping: true },
+                { field: 'role', caption: 'Role', width: 180, allowGrouping: true },
+                { field: 'salary', caption: 'Salary', width: 120, alignment: 'right' },
+                { field: 'bonus', caption: 'Bonus', width: 100, alignment: 'right' },
+                { field: 'hireDate', caption: 'Hire Date', width: 120, alignment: 'center' },
+                { field: 'city', caption: 'City', width: 140 },
+                { field: 'state', caption: 'State', width: 80, alignment: 'center' },
+                { field: 'rating', caption: 'Rating', width: 80, alignment: 'center' },
+                { field: 'status', caption: 'Status', width: 100 },
+            ],
+            dataSource: pagingData,
+            showBorders: true,
+            showColumnLines: true,
+            allowSorting: true,
+            columnResizing: { enabled: true },
+            rowAlternation: { enabled: true },
+            hoverState: { enabled: true },
+            grouping: { enabled: true, autoExpandAll: true },
+            groupPanel: { visible: true },
+            paging: { enabled: true, pageSize: 10 },
+            pager: {
+                visible: true,
+                allowedPageSizes: [5, 10, 20, 'all'],
+                showPageSizeSelector: true,
+                showInfo: true,
+                showNavigationButtons: true,
+            },
+            summary: {
+                totalItems: [
+                    { column: 'id', summaryType: 'count', customizeText: (e) => `Total: ${e.value}` },
+                    { column: 'salary', summaryType: 'sum', valueFormat: 'currency', customizeText: (e) => `Sum: ${e.valueText}` },
+                    { column: 'bonus', summaryType: 'avg', valueFormat: 'currency', customizeText: (e) => `Avg: ${e.valueText}` },
+                    { column: 'rating', summaryType: 'avg', customizeText: (e) => `Avg: ${Number(e.value).toFixed(1)}` },
+                ]
+            },
+            toolbar: {
+                items: [
+                    { name: 'groupPanel', widget: 'groupPanel', location: 'before' },
+                ]
+            },
+            height: 500,
+            scrolling: { mode: 'virtual' },
+        });
+
+        // Auto-group by department to showcase continuation headers
+        pagingGrid.option('grouping', { enabled: true, autoExpandAll: true });
+        const masterColumns = [
+            { field: 'id', caption: 'ID', width: 60 },
+            { field: 'name', caption: 'Employee Name', allowGrouping: false },
+            { field: 'department', caption: 'Department', allowGrouping: true, headerFilter: { visible: true, search: { enabled: true } } },
+            { field: 'role', caption: 'Role', allowGrouping: true },
+            { field: 'salary', caption: 'Salary', width: 120, allowFiltering: false },
+            {
+                type: 'buttons',
+                caption: 'Actions',
+                width: 120,
+                fixed: true,
+                fixedPosition: 'right',
+                buttons: [
+                    { icon: 'ri-bank-card-line', hint: 'Pay', onClick: (e) => alert('Paid ' + e.row.name) },
+                    { icon: 'ri-file-pdf-line', hint: 'View PDF', visible: (e) => e.row.id % 2 === 0 }
+                ]
+            }
+        ];
+
+        const masterInitialOptions = {
+            columns: masterColumns,
+            dataSource: employees,
+            showBorders: true,
+            showColumnLines: true,
+            rowAlternation: { enabled: true },
+            allowSorting: true,
+            allowFiltering: true,
+            columnResizing: { enabled: true },
+            wordWrap: { enabled: true },
+            columnAutoWidth: false,
+            grouping: { enabled: true, autoExpandAll: true },
+            groupPanel: { visible: true },
+            selection: { enabled: true, mode: 'multiple' },
+            focusedRow: { enabled: true },
+            hoverState: { enabled: true },
+            summary: {
+                totalItems: [
+                    {
+                        column: 'id',
+                        summaryType: 'count',
+                        customizeText: (e) => `Total: ${e.value} Employees`
+                    },
+                    {
+                        column: 'salary',
+                        summaryType: 'sum',
+                        valueFormat: 'currency',
+                        customizeText: (e) => `Total Revenue: ${e.valueText}`
+                    },
+                    {
+                        column: 'salary',
+                        summaryType: 'avg',
+                        valueFormat: 'currency',
+                        customizeText: (e) => `Avg Salary: ${e.valueText}`
+                    }
+                ],
+                groupItems: [
+                    {
+                        column: 'id',
+                        summaryType: 'count',
+                        displayFormat: '{0} employees'
+                    },
+                    {
+                        column: 'salary',
+                        summaryType: 'sum',
+                        valueFormat: 'currency',
+                        displayFormat: 'Sum: {0}',
+                        showInGroupFooter: true
+                    },
+                    {
+                        column: 'salary',
+                        summaryType: 'max',
+                        valueFormat: 'currency',
+                        displayFormat: 'Max: {0}',
+                        alignByColumn: true
+                    }
+                ]
+            },
+            searchPanel: { enabled: true, mode: 'instant', delay: 500 },
+            paging: { enabled: true, pageSize: 10 },
+            pager: {
+                visible: true,
+                allowedPageSizes: [5, 10, 'all'],
+                showPageSizeSelector: true,
+                showInfo: true,
+                showNavigationButtons: true,
+            },
+            height: 500,
+            toolbar: {
+                items: [
+                    { name: 'groupPanel', widget: 'groupPanel', location: 'before' },
+                    {
+                        location: 'after',
+                        widget: 'button',
+                        options: {
+                            icon: 'ri-refresh-line',
+                            stylingMode: 'text',
+                            showText: false,
+                            hint: 'Reload',
+                            onClick: () => masterGrid.reload()
+                        }
+                    },
+                    { name: 'searchPanel', widget: 'search', location: 'after' }
+                ]
+            }
+        };
+
+        var masterGrid = new Elaris.ui.DataGrid('#masterGrid', masterInitialOptions);
+
+        // --- Master Control Initialization ---
+        const controls = {};
+
+        const initToggle = (id, path, text, defaultValue) => {
+            controls[id] = new Elaris.ui.Switch('#' + id, {
+                text: text,
+                value: defaultValue,
+                onValueChanged: (e) => updateMasterGridOption(path, e.value)
+            });
+        };
+
+        initToggle('ctrl-showBorders', 'showBorders', 'Borders', true);
+        initToggle('ctrl-showColumnLines', 'showColumnLines', 'Column Lines', true);
+        initToggle('ctrl-rowAlternation', 'rowAlternation.enabled', 'Alternating Rows', true);
+        initToggle('ctrl-wordWrap', 'wordWrap.enabled', 'Word Wrap', true);
+        initToggle('ctrl-columnAutoWidth', 'columnAutoWidth', 'Auto Width', false);
+
+        initToggle('ctrl-allowSorting', 'allowSorting', 'Allow Sorting', true);
+        initToggle('ctrl-allowFiltering', 'allowFiltering', 'Header Filtering', true);
+        initToggle('ctrl-allowGrouping', 'grouping.enabled', 'Allow Grouping', true);
+        initToggle('ctrl-columnResizing', 'columnResizing.enabled', 'Column Resize', true);
+
+        initToggle('ctrl-focusedRow', 'focusedRow.enabled', 'Focused Row', true);
+        initToggle('ctrl-hoverState', 'hoverState.enabled', 'Hover State', true);
+
+        const updateSelectionMode = (mode) => {
+            const enabled = mode !== 'none';
+            masterGrid.option('selection', { enabled, mode: (enabled ? mode : 'none') });
+
+            // Sync checkboxes
+            controls['ctrl-selection-none'].option('value', mode === 'none');
+            controls['ctrl-selection-single'].option('value', mode === 'single');
+            controls['ctrl-selection-multiple'].option('value', mode === 'multiple');
+        };
+
+        controls['ctrl-selection-none'] = new Elaris.ui.CheckBox('#ctrl-selection-none', {
+            text: 'None',
+            value: false,
+            onValueChanged: (e) => { if (e.value) updateSelectionMode('none'); else e.component.option('value', true); }
+        });
+
+        controls['ctrl-selection-single'] = new Elaris.ui.CheckBox('#ctrl-selection-single', {
+            text: 'Single',
+            value: false,
+            onValueChanged: (e) => { if (e.value) updateSelectionMode('single'); else e.component.option('value', true); }
+        });
+
+        controls['ctrl-selection-multiple'] = new Elaris.ui.CheckBox('#ctrl-selection-multiple', {
+            text: 'Multiple',
+            value: true,
+            onValueChanged: (e) => { if (e.value) updateSelectionMode('multiple'); else e.component.option('value', true); }
+        });
+
+        // --- Search Panel Options ---
+        const syncSearchControls = () => {
+            const enabled = masterGrid.option('search.enabled');
+            const mode = masterGrid.option('search.mode');
+
+            const modeEl = document.getElementById('searchMode');
+            const delayEl = document.getElementById('searchDelay');
+
+            if (modeEl) modeEl.style.display = enabled ? 'block' : 'none';
+            if (delayEl) delayEl.style.display = (enabled && mode === 'instant') ? 'block' : 'none';
+        };
+
+        controls['searchPanelEnabled'] = new Elaris.ui.Switch('#searchPanelEnabled', {
+            text: 'Search Enabled',
+            value: true,
+            onValueChanged: (e) => {
+                masterGrid.option('search.enabled', e.value);
+                syncSearchControls();
+            }
+        });
+
+        new Elaris.ui.SelectBox('#searchMode', {
+            label: 'Search Mode',
+            dataSource: ['instant', 'onEnter'],
+            value: 'instant',
+            onValueChanged: (e) => {
+                masterGrid.option('search.mode', e.value);
+                syncSearchControls();
+            }
+        });
+
+        new Elaris.ui.TextBox('#searchDelay', {
+            label: 'Search Delay (ms)',
+            mode: 'number',
+            value: 500,
+            onValueChanged: (e) => masterGrid.option('search.delay', e.value)
+        });
+
+        // Initial sync
+        setTimeout(syncSearchControls, 100);
+
+        function updateMasterGridOption(path, value) {
+            if (path.includes('.')) {
+                const parts = path.split('.');
+                const current = masterGrid.option(parts[0]) || {};
+                current[parts[1]] = value;
+                masterGrid.option(parts[0], { ...current });
+            } else {
+                masterGrid.option(path, value);
+            }
+        }
+
+        window.resetMasterGrid = function () {
+            // Restore grid options
+            masterGrid.option(masterInitialOptions);
+
+            // Sync controls
+            controls['ctrl-showBorders'].option('value', true);
+            controls['ctrl-showColumnLines'].option('value', true);
+            controls['ctrl-rowAlternation'].option('value', true);
+            controls['ctrl-wordWrap'].option('value', true);
+            controls['ctrl-columnAutoWidth'].option('value', false);
+            controls['ctrl-allowSorting'].option('value', true);
+            controls['ctrl-allowFiltering'].option('value', true);
+            controls['ctrl-allowGrouping'].option('value', true);
+            controls['ctrl-columnResizing'].option('value', true);
+            controls['ctrl-focusedRow'].option('value', true);
+            controls['ctrl-hoverState'].option('value', true);
+            controls['ctrl-selection-none'].option('value', false);
+            controls['ctrl-selection-single'].option('value', false);
+            controls['ctrl-selection-multiple'].option('value', true);
+            controls['searchPanelEnabled'].option('value', true);
+            syncSearchControls();
+        };
+
+        // =====================================================================
+        //  Button Instances
+        // =====================================================================
+
+        new Elaris.ui.Button('#btnPrimary', { text: 'Primary Button', type: 'primary' });
+        new Elaris.ui.Button('#btnSecondary', { text: 'Secondary', type: 'secondary' });
+        new Elaris.ui.Button('#btnDanger', { text: 'Danger', type: 'danger', icon: 'ri-delete-bin-line' });
+        new Elaris.ui.Button('#btnOutline', { text: 'Outline', type: 'outline' });
+        new Elaris.ui.Button('#btnGhost', { text: 'Ghost', type: 'ghost' });
+
+        new Elaris.ui.Button('#btnSmall', { text: 'Small', size: 'small' });
+        new Elaris.ui.Button('#btnMedium', { text: 'Medium', size: 'medium' });
+        new Elaris.ui.Button('#btnLarge', { text: 'Large', size: 'large' });
+        new Elaris.ui.Button('#btnIconOnly', { text: '', icon: 'ri-settings-line', type: 'secondary' });
+        new Elaris.ui.Button('#btnDisabled', { text: 'Disabled', disabled: true, icon: 'ri-lock-line' });
+
+        // Legacy handlers removed - features integrated into Master Showcase
+
+        // =====================================================================
+        //  Theme Configurator & Global Themes
+        // =====================================================================
+
+        const ThemeManager = {
+            isDark: false,
+            preset: 'default',
+            radius: 8,
+
+            init() {
+                // 1. Dark Mode Switch
+                new Elaris.ui.Switch('#config-dark-mode', {
+                    value: this.isDark,
+                    onValueChanged: (e) => this.setDarkMode(e.value)
+                });
+
+                // 2. Preset Cards (Visual Grid)
+                document.querySelectorAll('.preset-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        this.setPreset(card.dataset.id);
+                    });
+                });
+
+                // 3. Corner Radius
+                new Elaris.ui.TextBox('#config-radius', {
+                    mode: 'number',
+                    value: this.radius,
+                    onValueChanged: (e) => this.setRadius(e.value)
+                });
+
+                // 4. Primary Color Override
+                const primaryColorInput = document.getElementById('config-primary-color');
+                const primaryHex = document.getElementById('primary-hex');
+                if (primaryColorInput) {
+                    primaryColorInput.value = getComputedStyle(document.documentElement).getPropertyValue('--elaris-primary').trim();
+                    if (primaryHex) primaryHex.textContent = primaryColorInput.value;
+
+                    primaryColorInput.addEventListener('input', (e) => {
+                        const val = e.target.value;
+                        this.setPrimaryColor(val);
+                        if (primaryHex) primaryHex.textContent = val;
+                    });
+                }
+            },
+
+            toggleDrawer() {
+                const drawer = document.getElementById('theme-drawer');
+                const overlay = document.getElementById('drawer-overlay');
+                drawer?.classList.toggle('elaris-drawer--open');
+                overlay?.classList.toggle('elaris-drawer-overlay--open');
+            },
+
+            setDarkMode(enabled) {
+                this.isDark = enabled;
+                if (enabled) {
+                    document.documentElement.classList.add('elaris-theme-dark');
+                } else {
+                    document.documentElement.classList.remove('elaris-theme-dark');
+                }
+            },
+
+            setPreset(id) {
+                // Remove existing preset classes dynamically
+                Array.from(document.documentElement.classList).forEach(cls => {
+                    if (cls.startsWith('elaris-theme-') && cls !== 'elaris-theme-dark') {
+                        document.documentElement.classList.remove(cls);
+                    }
+                });
+
+                this.preset = id;
+                if (id !== 'default') {
+                    document.documentElement.classList.add(`elaris-theme-${id}`);
+                }
+
+                // Update UI: Active class on cards
+                document.querySelectorAll('.preset-card').forEach(card => {
+                    card.classList.toggle('active', card.dataset.id === id);
+                });
+            },
+
+            setRadius(val) {
+                this.radius = parseInt(val) || 0;
+                document.documentElement.style.setProperty('--elaris-radius', this.radius + 'px');
+                document.documentElement.style.setProperty('--elaris-radius-sm', Math.max(0, this.radius - 4) + 'px');
+            },
+
+            setPrimaryColor(hex) {
+                document.documentElement.style.setProperty('--elaris-primary', hex);
+
+                // Simple luminance check for foreground color
+                const r = parseInt(hex.slice(1, 3), 16);
+                const g = parseInt(hex.slice(3, 5), 16);
+                const b = parseInt(hex.slice(5, 7), 16);
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                const foreground = luminance > 0.6 ? '#1e293b' : '#ffffff';
+
+                document.documentElement.style.setProperty('--elaris-primary-foreground', foreground);
+                document.documentElement.style.setProperty('--elaris-primary-hover', hex);
+                document.documentElement.style.setProperty('--elaris-primary-light', hex + '26'); // ~15% opacity
+                document.documentElement.style.setProperty('--elaris-focus-ring', hex + '40'); // ~25% opacity
+                document.documentElement.style.setProperty('--elaris-selected', hex + '14'); // ~8% opacity
+            }
+        };
+
+        ThemeManager.init();
+
+        // =====================================================================
+        //  Sidebar Active Link Tracking
+        // =====================================================================
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px', // Trigger when section is in upper-middle of viewport
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    const link = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+
+                    if (link) {
+                        document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+                        document.querySelectorAll('.nav-group').forEach(g => g.classList.remove('active'));
+
+                        link.classList.add('active');
+
+                        const parentGroup = link.closest('.nav-group');
+                        if (parentGroup) {
+                            parentGroup.classList.add('active');
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // =====================================================================
+        //  Inputs Initialization
+        // =====================================================================
+        new Elaris.ui.TextBox('#textInputStandard', {
+            label: 'Standard TextBox',
+            placeholder: 'Enter your name...',
+            onValueChanged: (e) => console.log('Standard:', e.value)
+        });
+
+        new Elaris.ui.TextBox('#textInputPassword', {
+            label: 'Password Mode',
+            mode: 'password',
+            placeholder: 'Enter password',
+            iconLeading: 'ri-lock-password-line'
+        });
+
+        new Elaris.ui.TextBox('#textInputIcon', {
+            label: 'With Icons',
+            placeholder: 'Search items...',
+            iconLeading: 'ri-search-line',
+            iconTrailing: 'ri-close-line'
+        });
+
+        new Elaris.ui.TextBox('#textInputError', {
+            label: 'Error State',
+            value: 'Invalid data',
+            errorText: 'This field is required'
+        });
+
+        new Elaris.ui.CheckBox('#checkboxStandard', {
+            text: 'I agree to the terms',
+            value: true
+        });
+
+        new Elaris.ui.Switch('#switchStandard', {
+            text: 'Enable Notifications',
+            value: true
+        });
+
+        new Elaris.ui.TextBox('#textInputGroup', {
+            placeholder: 'Search for something...',
+            iconLeading: 'ri-search-line'
+        });
+
+        new Elaris.ui.SelectBox('#selectBoxStandard', {
+            label: 'Select Country',
+            placeholder: 'Choose one...',
+            searchEnabled: true,
+            dataSource: [
+                'United States', 'United Kingdom', 'Canada', 'Australia',
+                'Germany', 'France', 'Japan', 'China', 'Brazil', 'Kenya'
+            ],
+            onValueChanged: (e) => console.log('Country Selected:', e.value)
+        });
+        // =====================================================================
+        //  Sidebar Collapsible Groups
+        // =====================================================================
+        document.querySelectorAll('.nav-group-title').forEach(title => {
+            title.addEventListener('click', () => {
+                const group = title.closest('.nav-group');
+                group.classList.toggle('nav-group--collapsed');
+            });
+        });
+    </script>
+</body>
+
+</html>

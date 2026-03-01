@@ -1,0 +1,36 @@
+{
+    "compilerOptions": {
+        /* === Language & Output === */
+        "target": "ES2018",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": [
+            "ES2018",
+            "DOM",
+            "DOM.Iterable"
+        ],
+        /* === Strictness — catch bugs at compile time === */
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "forceConsistentCasingInFileNames": true,
+        /* === Declaration files for TS consumers === */
+        "declaration": true,
+        "declarationDir": "dist/types",
+        /* === Let Rollup handle the actual emit === */
+        "outDir": "dist",
+        "sourceMap": true,
+        /* === Interop === */
+        "esModuleInterop": true,
+        "skipLibCheck": true
+    },
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}
